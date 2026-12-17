@@ -1,7 +1,16 @@
 // To add a real photo: put it in public/images and set image: "/images/name.jpg"
 export type Category="Roller"|"Zebra"|"Wooden"|"Venetian"|"Bamboo"|"PVC"|"Vertical";
 export type Product={name:string;category:Category;text:string;image?:string};
-const p=(category:Category,list:[string,string][]):Product[]=>list.map(([name,text])=>({category,name,text}));
+const categoryImages:Record<Category,string>={
+  Roller:"/images/roller-blinds.jpg",
+  Zebra:"/images/zebra-blinds.jpg",
+  Wooden:"/images/wooden-blinds.jpg",
+  Venetian:"/images/venetian-blinds.jpg",
+  Bamboo:"/images/bamboo-blinds.jpg",
+  PVC:"/images/pvc-blinds.jpg",
+  Vertical:"/images/vertical-blinds.jpg",
+};
+const p=(category:Category,list:[string,string][]):Product[]=>list.map(([name,text])=>({category,name,text,image:categoryImages[category]}));
 export const products:Product[]=[
 ...p("Roller",[["Translucent Roller Blinds","Soft, diffused daylight with daytime privacy."],["Blackout Fabric Roller Blinds","Dense fabric to darken bedrooms and media rooms."],["Commercial Roller Blinds","Practical shading for offices and business premises."],["Plain Roller Blinds","A clean, solid finish that suits most interiors."],["Window Roller Blinds","Compact blinds that roll neatly above the window."],["Plain White Roller Blinds","A crisp white look for bright, simple rooms."]]),
 ...p("Zebra",[["Roller Zebra Blinds","Alternating sheer and solid bands to tune the light."],["Plain Zebra Roller Blinds","Understated stripes for a calm, modern window."],["Brown Window Zebra Roller Blinds","Warm brown bands that pair well with wood."]]),

@@ -115,6 +115,13 @@ export default function Site() {
   };
 
   const filteredProducts = products.filter((p) => filter === "All" || p.category === filter);
+  const groupedCategories = categories
+    .filter((c) => c !== "All" && (filter === "All" || filter === c))
+    .map((c) => {
+      const items = products.filter((p) => p.category === c);
+      return { category: c, lead: items[0], items };
+    })
+    .filter((g) => g.lead);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -323,34 +330,45 @@ export default function Site() {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filteredProducts.map((p) => (
+            {groupedCategories.map(({ category, lead, items }) => (
               <motion.article
                 layout
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                key={p.name}
+                key={category}
                 className="group bg-white border border-taupe/25 p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
               >
                 <div>
                   <div className="relative">
-                    <Visual p={p} className="aspect-[4/3]" />
+                    <Visual p={lead} className="aspect-[4/3]" />
                     <span className="absolute top-3 left-3 bg-ivory/95 px-2.5 py-1 text-[11px] uppercase tracking-wider font-medium text-brown">
-                      {p.category}
+                      {category} • {items.length} {items.length === 1 ? "Style" : "Styles"}
                     </span>
                   </div>
-                  <h3 className="font-display text-2xl mt-4 text-ink">{p.name}</h3>
-                  <p className="my-2 text-sm text-ink/75 leading-relaxed">{p.text}</p>
+                  <h3 className="font-display text-2xl mt-4 text-ink">{category} Blinds</h3>
+                  <p className="my-2 text-sm text-ink/75 leading-relaxed">{lead.text}</p>
+                  <div className="flex flex-wrap gap-1.5 mt-3">
+                    {items.map((item) => (
+                      <button
+                        key={item.name}
+                        onClick={() => setView(item)}
+                        className="text-xs px-2.5 py-1 bg-ivory border border-taupe/30 text-ink/80 hover:border-brown hover:text-brown transition-colors text-left"
+                      >
+                        {item.name}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex gap-4 items-center pt-4 mt-2 border-t border-taupe/20">
+                <div className="flex gap-4 items-center pt-4 mt-4 border-t border-taupe/20">
                   <button
                     className="text-sm font-medium text-brown hover:underline underline-offset-4"
-                    onClick={() => setView(p)}
+                    onClick={() => setView(lead)}
                   >
                     View Details
                   </button>
                   <button
                     className="btn !py-2 !px-4 ml-auto text-xs"
-                    onClick={() => enquire(p.name)}
+                    onClick={() => enquire(`${category} Blinds`)}
                   >
                     Enquire Now
                   </button>
@@ -400,26 +418,42 @@ export default function Site() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-10">
             {(
               [
-                ["Living Rooms", "Zebra"],
-                ["Bedrooms", "Roller"],
-                ["Offices", "Vertical"],
-                ["Commercial Buildings", "Venetian"],
-                ["Restaurants", "Wooden"],
-                ["Balconies", "Bamboo"],
-                ["Industrial Spaces", "PVC"],
+                ["Living Rooms", "Zebra", "/images/app-living-rooms.jpg", ""],
+                ["Bedrooms", "Roller", "/images/app-bedrooms.jpg", ""],
+                ["Offices", "Vertical", "/images/app-offices.jpg", ""],
+                ["Commercial Buildings", "Venetian", "/images/app-commercial.jpg", ""],
+                ["Restaurants", "Wooden", "/images/app-restaurants.jpg", ""],
+                ["Balconies & Verandas", "Bamboo", "/images/app-balconies.jpg", ""],
+                ["Industrial Spaces", "PVC", "/images/app-industrial.jpg", ""],
               ] as const
-            ).map(([name, cat], i) => (
+            ).map(([name, cat, img, note], i) => (
               <Reveal key={name} className={i === 0 ? "col-span-2" : ""}>
-                <div
-                  className="group relative h-48 sm:h-56 flex items-end overflow-hidden border border-taupe/25"
-                  style={{ background: textures[cat] }}
-                >
-                  <div className="w-full bg-gradient-to-t from-ink/60 to-transparent p-4">
-                    <p className="inline-block bg-ivory px-3.5 py-1.5 font-display text-xl text-ink shadow-sm">
-                      {name}
-                    </p>
+                {img ? (
+                  <div className="group relative h-48 sm:h-56 flex items-end overflow-hidden border border-taupe/25">
+                    <img
+                      src={img}
+                      alt={`${name} — ${cat} blinds`}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="relative z-10 w-full bg-gradient-to-t from-ink/70 to-transparent p-4">
+                      <p className="inline-block bg-ivory px-3.5 py-1.5 font-display text-xl text-ink shadow-sm">
+                        {name}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div
+                    className="group relative h-48 sm:h-56 flex items-end overflow-hidden border border-taupe/30"
+                    style={{ background: textures[cat] }}
+                  >
+                    <div className="w-full bg-gradient-to-t from-ink/70 to-transparent p-4">
+                      <p className="inline-block bg-ivory px-3.5 py-1.5 font-display text-xl text-ink shadow-sm">
+                        {name}
+                      </p>
+                      <p className="text-xs text-ivory/90 mt-1.5 drop-shadow-sm">{note}</p>
+                    </div>
+                  </div>
+                )}
               </Reveal>
             ))}
           </div>
