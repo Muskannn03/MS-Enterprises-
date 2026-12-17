@@ -1,0 +1,665 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { motion, MotionConfig, useInView } from "framer-motion";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Building2,
+  Clock,
+  Eye,
+  Handshake,
+  Layers,
+  MapPin,
+  Menu,
+  MessageCircle,
+  ShieldCheck,
+  Star,
+  X,
+} from "lucide-react";
+import { products, type Product } from "@/data/products";
+import Visual, { textures } from "./Visual";
+
+const nav = ["About", "Products", "Applications", "Gallery", "Reviews", "Contact"];
+const gallery = [0, 6, 9, 11, 14, 18, 22, 23].map((i) => products[i]).filter(Boolean);
+const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
+const categories = ["All", "Roller", "Zebra", "Wooden", "Venetian", "Bamboo", "PVC", "Vertical"] as const;
+
+function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function Stat({ n, suffix = "", label }: { n: number; suffix?: string; label: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true });
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const t0 = performance.now();
+    let id = 0;
+    const tick = (t: number) => {
+      const p = Math.min((t - t0) / 800, 1);
+      setVal(Math.round(n * p));
+      if (p < 1) id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [inView, n]);
+
+  return (
+    <div ref={ref} className="border-t border-taupe/40 pt-4">
+      <p className="font-display text-4xl md:text-5xl text-brown">
+        {val}
+        {suffix}
+      </p>
+      <p className="text-sm text-ink/75 mt-1">{label}</p>
+    </div>
+  );
+}
+
+export default function Site() {
+  const [drop, setDrop] = useState(46);
+  const [filter, setFilter] = useState<string>("All");
+  const [open, setOpen] = useState(false);
+  const [view, setView] = useState<Product | null>(null);
+  const [pick, setPick] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const d = dialog.current;
+    if (view && d && !d.open) d.showModal();
+    if (!view && d?.open) d.close();
+  }, [view]);
+
+  const enquire = (name: string) => {
+    setPick(name);
+    setView(null);
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setBusy(true);
+    setStatus("");
+    const f = e.currentTarget;
+    try {
+      const r = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(f))),
+      });
+      setStatus(
+        r.ok
+          ? "Thank you — your enquiry has been sent. We will respond shortly."
+          : "Please check your details and try again."
+      );
+      if (r.ok) f.reset();
+    } catch {
+      setStatus("Could not send right now. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const filteredProducts = products.filter((p) => filter === "All" || p.category === filter);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      {/* Header */}
+      <header className="sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-taupe/25">
+        <nav className="max-w-6xl mx-auto px-5 sm:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+          <a href="#home" className="flex flex-col leading-none">
+            <span className="font-display text-2xl font-semibold tracking-tight text-ink">
+              M S Enterprises
+            </span>
+            <span className="text-[11px] uppercase tracking-[0.18em] text-brown/80 mt-0.5">
+              Est. 2006 • Mumbai
+            </span>
+          </a>
+
+          <ul
+            className={`${
+              open ? "flex" : "hidden"
+            } md:flex flex-col md:flex-row md:items-center gap-6 absolute md:static top-full inset-x-0 bg-ivory md:bg-transparent p-6 md:p-0 border-b md:border-none border-taupe/25 shadow-lg md:shadow-none`}
+          >
+            {nav.map((n) => (
+              <li key={n}>
+                <a
+                  href={`#${n.toLowerCase()}`}
+                  onClick={() => setOpen(false)}
+                  className="text-sm font-medium text-ink/80 hover:text-brown transition-colors"
+                >
+                  {n}
+                </a>
+              </li>
+            ))}
+            <li className="md:hidden pt-2">
+              <a
+                href="#contact"
+                onClick={() => setOpen(false)}
+                className="btn w-full"
+              >
+                Get a Quote
+              </a>
+            </li>
+          </ul>
+
+          <div className="flex items-center gap-3">
+            <a href="#contact" className="hidden md:inline-flex btn !py-2.5 !px-5">
+              Get a Quote
+            </a>
+            <button
+              aria-label="Toggle menu"
+              aria-expanded={open}
+              className="md:hidden p-2 text-ink hover:text-brown"
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        {/* Hero */}
+        <section id="home" className="wrap grid md:grid-cols-2 gap-12 lg:gap-16 items-center !py-14 md:!py-24">
+          <Reveal>
+            <span className="inline-flex items-center gap-2 px-3 py-1 bg-sand/80 text-brown text-xs font-medium uppercase tracking-widest mb-6">
+              <MapPin size={13} /> Mumbai&apos;s Trusted Blind Specialists
+            </span>
+            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.96] tracking-tight text-ink">
+              Transform Your Windows.{" "}
+              <span className="italic text-brown">Redefine Your Space.</span>
+            </h1>
+            <p className="my-7 text-base sm:text-lg text-ink/80 max-w-md leading-relaxed">
+              Premium window blinds &amp; shading solutions crafted for homes, offices,
+              commercial buildings, and industrial spaces.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a className="btn" href="#products">
+                Explore Products <ArrowRight size={16} />
+              </a>
+              <a className="btn-outline" href="#contact">
+                Request a Quote
+              </a>
+            </div>
+            <div className="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-taupe/30 text-sm">
+              <div>
+                <p className="font-display text-2xl text-brown">2006</p>
+                <p className="text-ink/70">Established</p>
+              </div>
+              <div>
+                <p className="font-display text-2xl text-brown">7+</p>
+                <p className="text-ink/70">Blind Types</p>
+              </div>
+              <div>
+                <p className="font-display text-2xl text-brown">4.0/5</p>
+                <p className="text-ink/70">Buyer Rating</p>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Interactive Window Simulator */}
+          <div className="bg-white p-4 sm:p-5 shadow-xl border border-taupe/20">
+            <div className="relative h-[24rem] sm:h-[27rem] border-[8px] border-ivory overflow-hidden bg-gradient-to-b from-[#b9cdd3] via-[#dce3de] to-[#e9e2cf]">
+              <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-2 bg-white/90 shadow-sm" />
+              <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2 bg-white/90 shadow-sm" />
+              <div
+                className="absolute top-0 inset-x-0 border-b-[10px] border-brown shadow-md transition-[height] duration-200"
+                style={{ height: `${drop}%`, background: textures.Zebra }}
+              />
+            </div>
+            <div className="mt-4 flex items-center justify-between text-xs uppercase tracking-wider text-ink/70">
+              <span>Interactive Zebra Blind Preview</span>
+              <span className="font-medium text-brown">{drop}% lowered</span>
+            </div>
+            <input
+              aria-label="Lower the blind"
+              type="range"
+              min="8"
+              max="100"
+              value={drop}
+              onChange={(e) => setDrop(+e.target.value)}
+              className="w-full mt-2 accent-brown cursor-pointer"
+            />
+          </div>
+        </section>
+
+        {/* About & Proprietor */}
+        <section id="about" className="bg-sand/60 border-y border-taupe/25">
+          <div className="wrap grid md:grid-cols-12 gap-12 items-center">
+            <div className="md:col-span-5 flex flex-col items-center md:items-start">
+              <div className="bg-white p-3 shadow-lg border border-taupe/20 w-full max-w-sm">
+                <img
+                  src="/images/owner.jpg"
+                  alt="Ambujkishor Mahendra Prasad Mandal — Proprietor, M S Enterprises"
+                  className="w-full aspect-[3/4] object-cover object-top"
+                />
+                <div className="pt-3 pb-1 px-1">
+                  <p className="font-display text-xl text-ink">
+                    Ambujkishor Mahendra Prasad Mandal
+                  </p>
+                  <p className="text-xs uppercase tracking-widest text-brown mt-0.5">
+                    Proprietor • M S Enterprises
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <Reveal className="md:col-span-7">
+              <span className="text-xs uppercase tracking-[0.2em] text-brown font-medium">
+                About Our Company
+              </span>
+              <h2 className="mt-2">Crafted for light, privacy &amp; durability.</h2>
+              <p className="mb-4 text-ink/85 leading-relaxed">
+                Established in 2006, M S Enterprises is a Mumbai proprietorship that
+                manufactures, supplies, and retails window blinds and shading solutions
+                for homes, offices, commercial spaces, and industrial environments.
+              </p>
+              <p className="text-ink/85 leading-relaxed">
+                Our focus is product quality, customer satisfaction, and transparent
+                business practices—offering a wide range that balances function,
+                durability, and architectural appearance.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-10">
+                <div className="border-t border-taupe/40 pt-4">
+                  <p className="font-display text-4xl md:text-5xl text-brown">2006</p>
+                  <p className="text-sm text-ink/75 mt-1">Established</p>
+                </div>
+                <Stat n={11} suffix="+" label="Years of experience" />
+                <Stat n={6} suffix="+" label="Product categories" />
+                <Stat n={85} suffix="%" label="Response rate" />
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Products */}
+        <section id="products" className="wrap">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <span className="text-xs uppercase tracking-[0.2em] text-brown font-medium">
+                Product Catalogue
+              </span>
+              <h2 className="mt-2 mb-0">Our blinds &amp; shades</h2>
+            </div>
+            <p className="text-sm text-ink/70 max-w-sm">
+              Showing {filteredProducts.length} of {products.length} bespoke window
+              shading solutions.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2 mb-12">
+            {categories.map((c) => {
+              const active = filter === c;
+              return (
+                <button
+                  key={c}
+                  aria-pressed={active}
+                  onClick={() => setFilter(c)}
+                  className={`px-4 py-2 text-sm font-medium transition-colors border ${
+                    active
+                      ? "bg-brown text-ivory border-brown"
+                      : "bg-white/60 text-ink/80 border-taupe/35 hover:border-brown"
+                  }`}
+                >
+                  {c}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            {filteredProducts.map((p) => (
+              <motion.article
+                layout
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                key={p.name}
+                className="group bg-white border border-taupe/25 p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div>
+                  <div className="relative">
+                    <Visual p={p} className="aspect-[4/3]" />
+                    <span className="absolute top-3 left-3 bg-ivory/95 px-2.5 py-1 text-[11px] uppercase tracking-wider font-medium text-brown">
+                      {p.category}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-2xl mt-4 text-ink">{p.name}</h3>
+                  <p className="my-2 text-sm text-ink/75 leading-relaxed">{p.text}</p>
+                </div>
+                <div className="flex gap-4 items-center pt-4 mt-2 border-t border-taupe/20">
+                  <button
+                    className="text-sm font-medium text-brown hover:underline underline-offset-4"
+                    onClick={() => setView(p)}
+                  >
+                    View Details
+                  </button>
+                  <button
+                    className="btn !py-2 !px-4 ml-auto text-xs"
+                    onClick={() => enquire(p.name)}
+                  >
+                    Enquire Now
+                  </button>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </section>
+
+        {/* Why Choose Us */}
+        <section className="bg-brown text-ivory">
+          <div className="wrap">
+            <span className="text-xs uppercase tracking-[0.2em] text-sand/80 font-medium">
+              The M S Enterprises Standard
+            </span>
+            <h2 className="mt-2 text-ivory">Why choose us</h2>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+              {(
+                [
+                  [Layers, "Wide product range", "Roller, zebra, wooden, Venetian, bamboo, PVC & vertical blinds."],
+                  [BadgeCheck, "Quality-focused products", "Durable mechanisms and fabrics selected for Indian conditions."],
+                  [Building2, "Residential & commercial", "Tailored shading for apartments, offices, and industrial spaces."],
+                  [Handshake, "Customer-oriented service", "Guided selection, measurement, and responsive support."],
+                  [Eye, "Transparent practices", "Clear specifications, honest pricing, and registered GSTIN."],
+                  [Clock, "Industry experience", "Serving Mumbai clients reliably since 2006."],
+                ] as const
+              ).map(([Icon, title, desc]) => (
+                <li
+                  key={title}
+                  className="border border-taupe/30 bg-ink/15 p-6 flex flex-col gap-3"
+                >
+                  <Icon className="text-sand" size={22} aria-hidden />
+                  <h3 className="font-display text-2xl text-ivory">{title}</h3>
+                  <p className="text-sm text-ivory/75 leading-relaxed">{desc}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Applications */}
+        <section id="applications" className="wrap">
+          <span className="text-xs uppercase tracking-[0.2em] text-brown font-medium">
+            Applications
+          </span>
+          <h2 className="mt-2">Where our blinds work</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-10">
+            {(
+              [
+                ["Living Rooms", "Zebra"],
+                ["Bedrooms", "Roller"],
+                ["Offices", "Vertical"],
+                ["Commercial Buildings", "Venetian"],
+                ["Restaurants", "Wooden"],
+                ["Balconies", "Bamboo"],
+                ["Industrial Spaces", "PVC"],
+              ] as const
+            ).map(([name, cat], i) => (
+              <Reveal key={name} className={i === 0 ? "col-span-2" : ""}>
+                <div
+                  className="group relative h-48 sm:h-56 flex items-end overflow-hidden border border-taupe/25"
+                  style={{ background: textures[cat] }}
+                >
+                  <div className="w-full bg-gradient-to-t from-ink/60 to-transparent p-4">
+                    <p className="inline-block bg-ivory px-3.5 py-1.5 font-display text-xl text-ink shadow-sm">
+                      {name}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* Gallery */}
+        <section id="gallery" className="wrap !pt-0">
+          <div className="flex items-end justify-between mb-8">
+            <div>
+              <span className="text-xs uppercase tracking-[0.2em] text-brown font-medium">
+                Visual Showcase
+              </span>
+              <h2 className="mt-2 mb-0">Gallery</h2>
+            </div>
+            <p className="text-sm text-ink/70 hidden sm:block">
+              Click any swatch to inspect details
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {gallery.map((p) => (
+              <button
+                key={p.name}
+                className="group relative text-left border border-taupe/25 overflow-hidden bg-white p-2 shadow-sm hover:shadow-md transition-shadow"
+                aria-label={`Enlarge ${p.name}`}
+                onClick={() => setView(p)}
+              >
+                <Visual p={p} className="aspect-square" />
+                <p className="mt-2 px-1 text-xs font-medium text-ink/80 truncate">
+                  {p.name}
+                </p>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Reviews */}
+        <section id="reviews" className="bg-sand/60 border-y border-taupe/25 text-center">
+          <div className="wrap max-w-3xl">
+            <span className="text-xs uppercase tracking-[0.2em] text-brown font-medium">
+              Trust &amp; Feedback
+            </span>
+            <h2 className="mt-2">Customer rating</h2>
+            <div className="inline-flex items-center gap-1.5 text-brown my-2">
+              {[...Array(4)].map((_, i) => (
+                <Star key={i} size={22} fill="currentColor" />
+              ))}
+              <Star size={22} className="text-taupe" />
+            </div>
+            <p className="font-display text-6xl md:text-7xl text-ink mt-2">4.0 / 5</p>
+            <p className="text-sm text-ink/75 mt-2">Based on 2 verified buyer ratings</p>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="wrap grid md:grid-cols-12 gap-12 items-start">
+          <div className="md:col-span-5">
+            <span className="text-xs uppercase tracking-[0.2em] text-brown font-medium">
+              Get In Touch
+            </span>
+            <h2 className="mt-2">Request a quote</h2>
+            <p className="text-ink/80 leading-relaxed mb-8">
+              Share your window dimensions, blind preference, or project requirements
+              and our team will get back to you promptly.
+            </p>
+
+            <div className="space-y-4 text-sm border-t border-taupe/35 pt-6">
+              <div>
+                <p className="font-medium text-ink">M S Enterprises</p>
+                <p className="text-ink/75">Mumbai, Maharashtra, India</p>
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-wider text-brown">Proprietor</p>
+                <p className="text-ink">Ambujkishor Mahendra Prasad Mandal</p>
+              </div>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-sand/70 text-xs font-medium text-brown">
+                <ShieldCheck size={15} /> GSTIN: 27BJZPM8079C1ZF
+              </div>
+            </div>
+
+            {wa ? (
+              <a
+                className="btn mt-8"
+                target="_blank"
+                rel="noreferrer"
+                href={`https://wa.me/${wa}?text=${encodeURIComponent(
+                  `Hello M S Enterprises, I would like a quote${pick ? ` for ${pick}` : ""}.`
+                )}`}
+              >
+                <MessageCircle size={17} /> Enquire on WhatsApp
+              </a>
+            ) : (
+              <button className="btn mt-8" disabled>
+                <MessageCircle size={17} /> WhatsApp number coming soon
+              </button>
+            )}
+          </div>
+
+          <form
+            onSubmit={submit}
+            className="md:col-span-7 bg-white border border-taupe/30 p-6 sm:p-8 shadow-sm space-y-5"
+          >
+            <div className="grid sm:grid-cols-2 gap-5">
+              <label className="block text-xs uppercase tracking-wider text-ink/75">
+                Full Name *
+                <input
+                  name="name"
+                  type="text"
+                  required
+                  maxLength={100}
+                  placeholder="Your name"
+                  className="field mt-1 text-sm"
+                />
+              </label>
+              <label className="block text-xs uppercase tracking-wider text-ink/75">
+                Phone Number *
+                <input
+                  name="phone"
+                  type="tel"
+                  required
+                  maxLength={100}
+                  placeholder="+91 98XXX XXXXX"
+                  className="field mt-1 text-sm"
+                />
+              </label>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-5">
+              <label className="block text-xs uppercase tracking-wider text-ink/75">
+                Email Address *
+                <input
+                  name="email"
+                  type="email"
+                  required
+                  maxLength={100}
+                  placeholder="you@example.com"
+                  className="field mt-1 text-sm"
+                />
+              </label>
+              <label className="block text-xs uppercase tracking-wider text-ink/75">
+                Product Interested In
+                <select
+                  name="product"
+                  value={pick}
+                  onChange={(e) => setPick(e.target.value)}
+                  className="field mt-1 text-sm bg-white"
+                >
+                  <option value="">Not sure yet</option>
+                  {products.map((p) => (
+                    <option key={p.name} value={p.name}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <label className="block text-xs uppercase tracking-wider text-ink/75">
+              Quantity / Requirements
+              <input
+                name="quantity"
+                maxLength={200}
+                placeholder="e.g., 4 windows, approx. 5ft x 4ft"
+                className="field mt-1 text-sm"
+              />
+            </label>
+
+            <label className="block text-xs uppercase tracking-wider text-ink/75">
+              Message
+              <textarea
+                name="message"
+                rows={3}
+                maxLength={2000}
+                placeholder="Tell us about your space or preferred blind style..."
+                className="field mt-1 text-sm"
+              />
+            </label>
+
+            <input name="website" tabIndex={-1} autoComplete="off" className="hidden" />
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <button className="btn" disabled={busy}>
+                {busy ? "Sending…" : "Send Enquiry"}
+              </button>
+              {status && (
+                <p role="status" className="text-sm text-brown font-medium">
+                  {status}
+                </p>
+              )}
+            </div>
+          </form>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-ink text-ivory border-t border-taupe/20">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ivory/75">
+          <div>
+            <span className="font-display text-xl text-ivory">M S Enterprises</span>
+            <span className="mx-2 text-taupe">•</span>
+            <span>Mumbai, Maharashtra</span>
+          </div>
+          <p>GSTIN: 27BJZPM8079C1ZF</p>
+        </div>
+      </footer>
+
+      {/* Product Lightbox Modal */}
+      <dialog
+        ref={dialog}
+        onClose={() => setView(null)}
+        className="w-[min(92vw,38rem)] bg-ivory p-6 border border-taupe/40 shadow-2xl backdrop:bg-ink/75 backdrop:backdrop-blur-sm"
+      >
+        {view && (
+          <div>
+            <div className="flex items-center justify-between mb-4">
+              <span className="px-2.5 py-1 bg-sand text-brown text-xs uppercase tracking-wider font-medium">
+                {view.category}
+              </span>
+              <button
+                autoFocus
+                aria-label="Close"
+                className="p-1.5 text-ink/70 hover:text-ink"
+                onClick={() => setView(null)}
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <Visual p={view} className="aspect-[4/3]" />
+            <h3 className="font-display text-3xl mt-5 text-ink">{view.name}</h3>
+            <p className="my-3 text-ink/80 leading-relaxed">{view.text}</p>
+            <div className="pt-3 flex gap-3">
+              <button className="btn" onClick={() => enquire(view.name)}>
+                Enquire Now <ArrowRight size={16} />
+              </button>
+              <button className="btn-outline" onClick={() => setView(null)}>
+                Close
+              </button>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </MotionConfig>
+  );
+}

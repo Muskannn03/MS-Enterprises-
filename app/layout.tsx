@@ -1,0 +1,7 @@
+import "./globals.css";
+import type { Metadata } from "next";
+const title="M S Enterprises | Window Blinds in Mumbai";
+const description="Roller, zebra, wooden, Venetian, vertical, bamboo and PVC blinds for homes, offices and industry. Mumbai.";
+export const metadata:Metadata={metadataBase:new URL(process.env.NEXT_PUBLIC_SITE_URL||"http://localhost:3000"),title,description,openGraph:{title,description,type:"website",locale:"en_IN"}};
+export default function Layout({children}:{children:React.ReactNode}){
+return <html lang="en"><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&display=swap"/></head><body className="bg-ivory text-ink font-sans">{children}</body></html>}
