@@ -23,7 +23,7 @@ import Visual, { textures } from "./Visual";
 const nav = ["About", "Products", "Applications", "Gallery", "Reviews", "Contact"];
 const gallery = [0, 6, 9, 11, 14, 18, 22, 23].map((i) => products[i]).filter(Boolean);
 const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919920142480").replace(/\D/g, "");
-const categories = ["All", "Roller", "Zebra", "Wooden", "Venetian", "Bamboo", "PVC", "Vertical"] as const;
+const categories = ["All", "Roller", "Zebra", "Wooden", "Venetian", "Bamboo", "PVC", "Vertical", "Motorised"] as const;
 
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
@@ -76,6 +76,8 @@ export default function Site() {
   const [pick, setPick] = useState("");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
+  const [fbStars, setFbStars] = useState(5);
+  const [fbSent, setFbSent] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -489,21 +491,93 @@ export default function Site() {
           </div>
         </section>
 
-        {/* Reviews */}
-        <section id="reviews" className="bg-sand/60 border-y border-taupe/25 text-center">
-          <div className="wrap max-w-3xl">
-            <span className="text-xs uppercase tracking-[0.2em] text-brown font-medium">
-              Trust &amp; Feedback
-            </span>
-            <h2 className="mt-2">Customer rating</h2>
-            <div className="inline-flex items-center gap-1.5 text-brown my-2">
-              {[...Array(4)].map((_, i) => (
-                <Star key={i} size={22} fill="currentColor" />
-              ))}
-              <Star size={22} className="text-taupe" />
+        {/* Reviews & Feedback */}
+        <section id="reviews" className="bg-sand/60 border-y border-taupe/25">
+          <div className="wrap max-w-5xl !py-12 md:!py-14 grid md:grid-cols-12 gap-10 items-center">
+            <div className="md:col-span-5 text-center md:text-left">
+              <span className="text-xs uppercase tracking-[0.2em] text-brown font-medium">
+                Trust &amp; Feedback
+              </span>
+              <h2 className="mt-1 !mb-2 !text-3xl md:!text-4xl">Customer rating</h2>
+              <div className="inline-flex items-center gap-1.5 text-brown my-1">
+                {[...Array(4)].map((_, i) => (
+                  <Star key={i} size={18} fill="currentColor" />
+                ))}
+                <Star size={18} className="text-taupe" />
+              </div>
+              <p className="font-display text-4xl md:text-5xl text-ink mt-1">4.0 / 5</p>
+              <p className="text-xs text-ink/75 mt-1">Based on 2 verified buyer ratings</p>
             </div>
-            <p className="font-display text-6xl md:text-7xl text-ink mt-2">4.0 / 5</p>
-            <p className="text-sm text-ink/75 mt-2">Based on 2 verified buyer ratings</p>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setFbSent(true);
+                e.currentTarget.reset();
+              }}
+              className="md:col-span-7 bg-white border border-taupe/30 p-5 sm:p-6 shadow-sm space-y-4"
+            >
+              <div className="flex items-center justify-between gap-4">
+                <p className="font-display text-2xl text-ink">Share your feedback</p>
+                <div className="flex items-center gap-1" role="radiogroup" aria-label="Rating">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      aria-label={`${n} star${n > 1 ? "s" : ""}`}
+                      onClick={() => {
+                        setFbStars(n);
+                        setFbSent(false);
+                      }}
+                      className="p-0.5 text-brown hover:scale-110 transition-transform"
+                    >
+                      <Star
+                        size={18}
+                        fill={n <= fbStars ? "currentColor" : "none"}
+                        className={n <= fbStars ? "text-brown" : "text-taupe"}
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <input
+                  name="fbName"
+                  type="text"
+                  required
+                  maxLength={80}
+                  placeholder="Your name *"
+                  className="field text-sm"
+                  onChange={() => setFbSent(false)}
+                />
+                <input
+                  name="fbCity"
+                  type="text"
+                  maxLength={80}
+                  placeholder="Area / City (optional)"
+                  className="field text-sm"
+                />
+              </div>
+              <textarea
+                name="fbMessage"
+                rows={2}
+                required
+                maxLength={500}
+                placeholder="Tell us about your blinds or installation experience *"
+                className="field text-sm"
+                onChange={() => setFbSent(false)}
+              />
+              <div className="flex flex-wrap items-center gap-4">
+                <button type="submit" className="btn !py-2 !px-5 text-xs">
+                  Submit Feedback
+                </button>
+                {fbSent && (
+                  <p role="status" className="text-xs text-brown font-medium">
+                    Thank you! Your {fbStars}-star feedback has been recorded.
+                  </p>
+                )}
+              </div>
+            </form>
           </div>
         </section>
 
