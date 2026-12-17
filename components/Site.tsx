@@ -22,7 +22,7 @@ import Visual, { textures } from "./Visual";
 
 const nav = ["About", "Products", "Applications", "Gallery", "Reviews", "Contact"];
 const gallery = [0, 6, 9, 11, 14, 18, 22, 23].map((i) => products[i]).filter(Boolean);
-const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
+const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919920142480").replace(/\D/g, "");
 const categories = ["All", "Roller", "Zebra", "Wooden", "Venetian", "Bamboo", "PVC", "Vertical"] as const;
 
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -488,14 +488,35 @@ export default function Site() {
             <div className="space-y-4 text-sm border-t border-taupe/35 pt-6">
               <div>
                 <p className="font-medium text-ink">M S Enterprises</p>
-                <p className="text-ink/75">Mumbai, Maharashtra, India</p>
+                <p className="text-ink/75 leading-relaxed">
+                  Room No. D/560/20-24, Society Chawl, Hanuman Nagar,
+                  <br />
+                  Akurli Road, Kandivali East, Mumbai, Maharashtra (Code: 27)
+                </p>
               </div>
               <div>
                 <p className="text-xs uppercase tracking-wider text-brown">Proprietor</p>
                 <p className="text-ink">Ambujkishor Mahendra Prasad Mandal</p>
               </div>
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-brown">Mobile</p>
+                  <a href="tel:+919920142480" className="text-ink hover:text-brown transition-colors">
+                    +91 9920142480
+                  </a>
+                </div>
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-brown">Email</p>
+                  <a
+                    href="mailto:msenterprises85@gmail.com"
+                    className="text-ink hover:text-brown transition-colors break-all"
+                  >
+                    msenterprises85@gmail.com
+                  </a>
+                </div>
+              </div>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-sand/70 text-xs font-medium text-brown">
-                <ShieldCheck size={15} /> GSTIN: 27BJZPM8079C1ZF
+                <ShieldCheck size={15} /> GSTIN/UIN: 27BJZPM8079C1ZF
               </div>
             </div>
 
@@ -619,9 +640,9 @@ export default function Site() {
           <div>
             <span className="font-display text-xl text-ivory">M S Enterprises</span>
             <span className="mx-2 text-taupe">•</span>
-            <span>Mumbai, Maharashtra</span>
+            <span>Kandivali East, Mumbai, Maharashtra</span>
           </div>
-          <p>GSTIN: 27BJZPM8079C1ZF</p>
+          <p>Mobile: +91 9920142480 • GSTIN: 27BJZPM8079C1ZF</p>
         </div>
       </footer>
 
