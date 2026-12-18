@@ -103,10 +103,11 @@ export default function Site() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(Object.fromEntries(new FormData(f))),
       });
+      const data = await r.json().catch(() => null);
       setStatus(
         r.ok
           ? "Thank you — your enquiry has been sent. We will respond shortly."
-          : "Please check your details and try again."
+          : data?.message || "Please check your details and try again."
       );
       if (r.ok) f.reset();
     } catch {
@@ -130,12 +131,19 @@ export default function Site() {
       {/* Header */}
       <header className="sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-taupe/25">
         <nav className="max-w-6xl mx-auto px-5 sm:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
-          <a href="#home" className="flex flex-col leading-none">
-            <span className="font-display text-2xl font-semibold tracking-tight text-ink">
-              M S Enterprises
-            </span>
-            <span className="text-[11px] uppercase tracking-[0.18em] text-brown/80 mt-0.5">
-              Est. 2006 • Mumbai
+          <a href="#home" className="flex items-center gap-3 leading-none">
+            <img
+              src="/images/logo.png"
+              alt="M S Enterprises Logo"
+              className="h-10 w-auto object-contain"
+            />
+            <span className="flex flex-col">
+              <span className="font-display text-2xl font-semibold tracking-tight text-ink">
+                M S Enterprises
+              </span>
+              <span className="text-[11px] uppercase tracking-[0.18em] text-brown/80 mt-0.5">
+                Est. 2006 • Mumbai
+              </span>
             </span>
           </a>
 
@@ -745,10 +753,17 @@ export default function Site() {
       {/* Footer */}
       <footer className="bg-ink text-ivory border-t border-taupe/20">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ivory/75">
-          <div>
-            <span className="font-display text-xl text-ivory">M S Enterprises</span>
-            <span className="mx-2 text-taupe">•</span>
-            <span>Kandivali East, Mumbai, Maharashtra</span>
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/logo.png"
+              alt="M S Enterprises Logo"
+              className="h-8 w-auto object-contain"
+            />
+            <div>
+              <span className="font-display text-xl text-ivory">M S Enterprises</span>
+              <span className="mx-2 text-taupe">•</span>
+              <span>Kandivali East, Mumbai, Maharashtra</span>
+            </div>
           </div>
           <p>Mobile: +91 9920142480 • GSTIN: 27BJZPM8079C1ZF</p>
         </div>
