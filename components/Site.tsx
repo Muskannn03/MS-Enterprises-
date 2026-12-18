@@ -765,10 +765,7 @@ export default function Site() {
               <span>Kandivali East, Mumbai, Maharashtra</span>
             </div>
           </div>
-          <div className="text-center sm:text-right">
-            <p>Mobile: +91 9920142480 • GSTIN: 27BJZPM8079C1ZF</p>
-            <p className="text-xs text-ivory/55 mt-1">Designed by Aamakya Technologies</p>
-          </div>
+          <p className="text-xs text-ivory/65">Designed by Aamakya Technologies</p>
         </div>
       </footer>
 
