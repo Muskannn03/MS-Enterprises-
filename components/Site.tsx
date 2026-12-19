@@ -72,6 +72,19 @@ function Stat({ n, suffix = "", label }: { n: number; suffix?: string; label: st
 export default function Site() {
   const [drop, setDrop] = useState(46);
   const [autoBlind, setAutoBlind] = useState(true);
+  const dirRef = useRef(1);
+
+  useEffect(() => {
+    if (!autoBlind) return;
+    const id = setInterval(() => {
+      setDrop((prev) => {
+        if (prev >= 88) dirRef.current = -1;
+        else if (prev <= 12) dirRef.current = 1;
+        return prev + dirRef.current;
+      });
+    }, 45);
+    return () => clearInterval(id);
+  }, [autoBlind]);
   const [filter, setFilter] = useState<string>("All");
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<Product | null>(null);
