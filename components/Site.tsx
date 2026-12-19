@@ -336,7 +336,7 @@ export default function Site() {
               >
                 <div>
                   <div className="relative">
-                    {category === "Roller" || category === "Zebra" || category === "Wooden" || category === "Venetian" ? (
+                    {["Roller", "Zebra", "Wooden", "Venetian", "Bamboo"].includes(category) ? (
                       <div className="relative aspect-[4/3] overflow-hidden bg-sand/30">
                         <video
                           src={`/videos/${category.toLowerCase()}-blinds.mp4`}
