@@ -203,7 +203,7 @@ export default function Site() {
             aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-ivory/80 backdrop-blur-[1px]" aria-hidden="true" />
+          <div className="absolute inset-0 bg-ivory/45" aria-hidden="true" />
           <div className="relative z-10 wrap grid md:grid-cols-2 gap-10 lg:gap-14 items-center !py-10 md:!py-16">
           <Reveal>
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-sand/80 text-brown text-xs font-medium uppercase tracking-widest mb-6">
