@@ -136,7 +136,7 @@ export default function Site() {
             <img
               src="/images/logo.png"
               alt="M S Enterprises Logo"
-              className="h-10 w-auto object-contain"
+              className="h-11 w-auto object-contain"
             />
             <span className="flex flex-col">
               <span className="font-display text-2xl font-semibold tracking-tight text-ink">
@@ -757,7 +757,7 @@ export default function Site() {
             <img
               src="/images/logo.png"
               alt="M S Enterprises Logo"
-              className="h-8 w-auto object-contain"
+              className="h-9 w-auto object-contain bg-ivory rounded-md px-1.5 py-1"
             />
             <div>
               <span className="font-display text-xl text-ivory">M S Enterprises</span>
