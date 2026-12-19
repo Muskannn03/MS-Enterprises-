@@ -79,7 +79,7 @@ export default function Site() {
     const t0 = performance.now();
     const tick = (t: number) => {
       const elapsed = (t - t0) / 1000;
-      const pct = Math.round(54 + 46 * Math.sin(elapsed * 1.1));
+      const pct = 50 + 50 * Math.sin(elapsed * 1.1);
       setDrop(pct);
       raf = requestAnimationFrame(tick);
     };
@@ -251,18 +251,18 @@ export default function Site() {
               <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-2 bg-white/90 shadow-sm" />
               <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2 bg-white/90 shadow-sm" />
               <div
-                className="absolute top-0 inset-x-0 border-b-[10px] border-brown shadow-md transition-[height] duration-200"
+                className="absolute top-0 inset-x-0 border-b-[10px] border-brown shadow-md"
                 style={{ height: `${drop}%`, background: textures.Zebra }}
               />
             </div>
             <div className="mt-4 flex items-center justify-between text-xs uppercase tracking-wider text-ink/70">
               <span>Interactive Zebra Blind Preview</span>
-              <span className="font-medium text-brown">{drop}% lowered</span>
+              <span className="font-medium text-brown">{Math.round(drop)}% lowered</span>
             </div>
             <input
               aria-label="Lower the blind"
               type="range"
-              min="8"
+              min="0"
               max="100"
               value={drop}
               onChange={(e) => {
