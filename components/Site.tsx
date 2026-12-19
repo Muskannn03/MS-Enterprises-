@@ -338,7 +338,7 @@ export default function Site() {
                   <div className="relative">
                     <Visual p={lead} className="aspect-[4/3]" />
                     <span className="absolute top-3 left-3 bg-ivory/95 px-2.5 py-1 text-[11px] uppercase tracking-wider font-medium text-brown">
-                      {category} • {items.length} {items.length === 1 ? "Style" : "Styles"}
+                      {category}
                     </span>
                   </div>
                   <h3 className="font-display text-2xl mt-4 text-ink">{category} Blinds</h3>
