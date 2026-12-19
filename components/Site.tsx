@@ -142,7 +142,7 @@ export default function Site() {
                 M S Enterprises
               </span>
               <span className="text-[11px] uppercase tracking-[0.18em] text-brown/80 mt-0.5">
-                Est. 2006 • Mumbai
+                Est. 2003 • Mumbai
               </span>
             </span>
           </a>
@@ -215,7 +215,7 @@ export default function Site() {
             </div>
             <div className="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-taupe/30 text-sm">
               <div>
-                <p className="font-display text-2xl text-brown">2006</p>
+                <p className="font-display text-2xl text-brown">2003</p>
                 <p className="text-ink/70">Established</p>
               </div>
               <div>
@@ -282,7 +282,7 @@ export default function Site() {
               </span>
               <h2 className="mt-2">Crafted for light, privacy &amp; durability.</h2>
               <p className="mb-4 text-ink/85 leading-relaxed">
-                Established in 2006, M S Enterprises is a Mumbai proprietorship that
+                Established in 2003, M S Enterprises is a Mumbai proprietorship that
                 manufactures, supplies, and retails window blinds and shading solutions
                 for homes, offices, commercial spaces, and industrial environments.
               </p>
@@ -293,10 +293,10 @@ export default function Site() {
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-10">
                 <div className="border-t border-taupe/40 pt-4">
-                  <p className="font-display text-4xl md:text-5xl text-brown">2006</p>
+                  <p className="font-display text-4xl md:text-5xl text-brown">2003</p>
                   <p className="text-sm text-ink/75 mt-1">Established</p>
                 </div>
-                <Stat n={11} suffix="+" label="Years of experience" />
+                <Stat n={23} suffix="+" label="Years of experience" />
                 <Stat n={6} suffix="+" label="Product categories" />
                 <Stat n={85} suffix="%" label="Response rate" />
               </div>
@@ -403,7 +403,7 @@ export default function Site() {
                   [Building2, "Residential & commercial", "Tailored shading for apartments, offices, and industrial spaces."],
                   [Handshake, "Customer-oriented service", "Guided selection, measurement, and responsive support."],
                   [Eye, "Transparent practices", "Clear specifications, honest pricing, and registered GSTIN."],
-                  [Clock, "Industry experience", "Serving Mumbai clients reliably since 2006."],
+                  [Clock, "Industry experience", "Serving Mumbai clients reliably since 2003."],
                 ] as const
               ).map(([Icon, title, desc]) => (
                 <li
