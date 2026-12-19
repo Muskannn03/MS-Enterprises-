@@ -23,7 +23,8 @@ import Visual, { textures } from "./Visual";
 const nav = ["About", "Products", "Applications", "Gallery", "Reviews", "Contact"];
 const gallery = [0, 6, 9, 11, 14, 18, 22, 23].map((i) => products[i]).filter(Boolean);
 const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919920142480").replace(/\D/g, "");
-const categories = ["All", "Roller", "Zebra", "Wooden", "Venetian", "Bamboo", "PVC", "Vertical", "Motorised"] as const;
+const categories = ["All", "Roller", "Zebra", "Wooden", "Venetian", "Bamboo", "PVC", "Vertical", "Motorised", "Roman", "Pleated", "Panel Track", "Outdoor", "Curtain Tracks", "Skylight", "Insect Screen", "Sheer"] as const;
+const videoCategories = new Set(["Roller", "Zebra", "Wooden", "Venetian", "Bamboo", "PVC", "Vertical", "Motorised"]);
 
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
@@ -336,17 +337,21 @@ export default function Site() {
               >
                 <div>
                   <div className="relative">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-sand/30">
-                      <video
-                        src={`/videos/${category.toLowerCase()}-blinds.mp4`}
-                        poster={lead.image || `/images/${category.toLowerCase()}-blinds.jpg`}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
+                    {videoCategories.has(category) ? (
+                      <div className="relative aspect-[4/3] overflow-hidden bg-sand/30">
+                        <video
+                          src={`/videos/${category.toLowerCase()}-blinds.mp4`}
+                          poster={lead.image || `/images/${category.toLowerCase()}-blinds.jpg`}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <Visual p={lead} className="aspect-[4/3]" />
+                    )}
                     <span className="absolute top-3 left-3 bg-ivory/95 px-2.5 py-1 text-[11px] uppercase tracking-wider font-medium text-brown">
                       {category}
                     </span>
