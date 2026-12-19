@@ -256,21 +256,9 @@ export default function Site() {
               />
             </div>
             <div className="mt-4 flex items-center justify-between text-xs uppercase tracking-wider text-ink/70">
-              <span>Interactive Zebra Blind Preview</span>
-              <span className="font-medium text-brown">{Math.round(drop)}% lowered</span>
+              <span>Zebra Blinds • Light &amp; Privacy Control</span>
+              <span className="font-medium text-brown">Custom-Fitted in Mumbai</span>
             </div>
-            <input
-              aria-label="Lower the blind"
-              type="range"
-              min="0"
-              max="100"
-              value={drop}
-              onChange={(e) => {
-                setAutoBlind(false);
-                setDrop(+e.target.value);
-              }}
-              className="w-full mt-2 accent-brown cursor-pointer"
-            />
           </div>
         </section>
 
