@@ -46,6 +46,19 @@ function Stat({ n, suffix = "", label }: { n: number; suffix?: string; label: st
   const [val, setVal] = useState(0);
 
   useEffect(() => {
+    if (!autoBlind) return;
+    let dir = 1;
+    const id = setInterval(() => {
+      setDrop((prev) => {
+        if (prev >= 88) dir = -1;
+        else if (prev <= 12) dir = 1;
+        return prev + dir;
+      });
+    }, 45);
+    return () => clearInterval(id);
+  }, [autoBlind]);
+
+  useEffect(() => {
     if (!inView) return;
     const t0 = performance.now();
     let id = 0;
@@ -71,6 +84,7 @@ function Stat({ n, suffix = "", label }: { n: number; suffix?: string; label: st
 
 export default function Site() {
   const [drop, setDrop] = useState(46);
+  const [autoBlind, setAutoBlind] = useState(true);
   const [filter, setFilter] = useState<string>("All");
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<Product | null>(null);
@@ -80,6 +94,19 @@ export default function Site() {
   const [fbStars, setFbStars] = useState(5);
   const [fbSent, setFbSent] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (!autoBlind) return;
+    let dir = 1;
+    const id = setInterval(() => {
+      setDrop((prev) => {
+        if (prev >= 88) dir = -1;
+        else if (prev <= 12) dir = 1;
+        return prev + dir;
+      });
+    }, 45);
+    return () => clearInterval(id);
+  }, [autoBlind]);
 
   useEffect(() => {
     const d = dialog.current;
@@ -236,7 +263,10 @@ export default function Site() {
               min="8"
               max="100"
               value={drop}
-              onChange={(e) => setDrop(+e.target.value)}
+              onChange={(e) => {
+                setAutoBlind(false);
+                setDrop(+e.target.value);
+              }}
               className="w-full mt-2 accent-brown cursor-pointer"
             />
           </div>
