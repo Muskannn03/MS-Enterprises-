@@ -500,7 +500,6 @@ export default function Site() {
                 <Star size={18} className="text-taupe" />
               </div>
               <p className="font-display text-4xl md:text-5xl text-ink mt-1">4.0 / 5</p>
-              <p className="text-xs text-ink/75 mt-1">Based on 2 verified buyer ratings</p>
             </div>
 
             <form
