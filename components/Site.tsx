@@ -227,29 +227,35 @@ export default function Site() {
             </div>
           </Reveal>
 
-          {/* Interactive Window Simulator */}
-          <div className="bg-white p-4 sm:p-5 shadow-xl border border-taupe/20">
-            <div className="relative h-[24rem] sm:h-[27rem] border-[8px] border-ivory overflow-hidden bg-gradient-to-b from-[#b9cdd3] via-[#dce3de] to-[#e9e2cf]">
-              <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-2 bg-white/90 shadow-sm" />
-              <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2 bg-white/90 shadow-sm" />
-              <div
-                className="absolute top-0 inset-x-0 border-b-[10px] border-brown shadow-md transition-[height] duration-200"
-                style={{ height: `${drop}%`, background: textures.Zebra }}
-              />
+          {/* Quick Highlights Card */}
+          <div className="bg-ivory/85 backdrop-blur-md p-6 sm:p-8 shadow-xl border border-taupe/30 max-w-md md:ml-auto space-y-5">
+            <p className="text-xs uppercase tracking-[0.2em] text-brown font-medium">
+              Why M S Enterprises
+            </p>
+            <div className="space-y-4 text-sm">
+              <div className="border-b border-taupe/25 pb-3">
+                <p className="font-display text-2xl text-ink">16+ Blind &amp; Track Systems</p>
+                <p className="text-ink/75 mt-0.5">Roller, Zebra, Wooden, Roman, Motorised &amp; more</p>
+              </div>
+              <div className="border-b border-taupe/25 pb-3">
+                <p className="font-display text-2xl text-ink">Custom-Measured &amp; Fitted</p>
+                <p className="text-ink/75 mt-0.5">Tailored for homes, offices, hotels &amp; industry</p>
+              </div>
+              <div>
+                <p className="font-display text-2xl text-ink">23+ Years in Mumbai</p>
+                <p className="text-ink/75 mt-0.5">Trusted craftsmanship &amp; transparent pricing since 2003</p>
+              </div>
             </div>
-            <div className="mt-4 flex items-center justify-between text-xs uppercase tracking-wider text-ink/70">
-              <span>Interactive Zebra Blind Preview</span>
-              <span className="font-medium text-brown">{drop}% lowered</span>
-            </div>
-            <input
-              aria-label="Lower the blind"
-              type="range"
-              min="8"
-              max="100"
-              value={drop}
-              onChange={(e) => setDrop(+e.target.value)}
-              className="w-full mt-2 accent-brown cursor-pointer"
-            />
+            {wa && (
+              <a
+                target="_blank"
+                rel="noreferrer"
+                href={`https://wa.me/${wa}?text=${encodeURIComponent("Hello M S Enterprises, I would like a quote for window blinds.")}`}
+                className="btn w-full"
+              >
+                <MessageCircle size={16} /> Chat on WhatsApp
+              </a>
+            )}
           </div>
           </div>
         </section>
