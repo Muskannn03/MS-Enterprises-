@@ -1,5 +1,5 @@
 // To add a real photo: put it in public/images and set image: "/images/name.jpg"
-export type Category="Roller"|"Zebra"|"Wooden"|"Venetian"|"Bamboo"|"PVC"|"Vertical"|"Motorised"|"Roman"|"Pleated"|"Panel Track"|"Outdoor"|"Curtain Tracks"|"Skylight"|"Insect Screen"|"Sheer";
+export type Category="Roller"|"Zebra"|"Wooden"|"Venetian"|"Bamboo"|"PVC"|"Vertical"|"Motorised"|"Roman"|"Pleated"|"Panel Track"|"Outdoor"|"Curtain Tracks"|"Skylight"|"Insect Screen"|"Sheer"|"Monsoon";
 export type Product={name:string;category:Category;text:string;image?:string};
 const categoryImages:Partial<Record<Category,string>>={
   Roller:"/images/roller-blinds.jpg",
@@ -18,6 +18,7 @@ const categoryImages:Partial<Record<Category,string>>={
   Skylight:"/images/skylight-blinds.jpg",
   "Insect Screen":"/images/insect-screen.jpg",
   Sheer:"/images/sheer-blinds.jpg",
+  Monsoon:"/images/monsoon-blinds.jpg",
 };
 const p=(category:Category,list:[string,string][]):Product[]=>list.map(([name,text])=>({category,name,text,image:categoryImages[category]}));
 export const products:Product[]=[
@@ -36,4 +37,5 @@ export const products:Product[]=[
 ...p("Curtain Tracks",[["Heavy-Duty Curtain Tracks","Smooth-gliding aluminium tracks for residential and hotel drapes."],["Wave & Ripplefold Systems","Architectural ceiling-mounted tracks for uniform curtain folds."]]),
 ...p("Skylight",[["Skylight Blinds","Tensioned roof-window blinds to control overhead glare and heat."],["Motorised Skylight Shades","Remote-operated shading for high or angled skylights."]]),
 ...p("Insect Screen",[["Pleated Insect Screen Blinds","Retractable mesh screens that keep insects out while letting air in."],["Roller Mosquito Screens","Neat roll-up insect protection for windows and doors."]]),
-...p("Sheer",[["Sheer Elegance Blinds","Soft, translucent fabric vanes for gentle daylight diffusion."],["Daylight Sheer Shades","Airy, curtain-like shading with clean blind control."]])];
+...p("Sheer",[["Sheer Elegance Blinds","Soft, translucent fabric vanes for gentle daylight diffusion."],["Daylight Sheer Shades","Airy, curtain-like shading with clean blind control."]]),
+...p("Monsoon",[["Clear PVC Monsoon Blinds","Crystal-clear waterproof roll-up blinds that block rain while preserving your balcony view."],["Heavy-Duty Monsoon Balcony Blinds","Wind-guided exterior rain blinds engineered for Mumbai balconies and verandas."]])];

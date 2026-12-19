@@ -23,7 +23,7 @@ import Visual, { textures } from "./Visual";
 const nav = ["About", "Products", "Applications", "Gallery", "Reviews", "Contact"];
 const gallery = [0, 6, 9, 11, 14, 18, 22, 23].map((i) => products[i]).filter(Boolean);
 const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919920142480").replace(/\D/g, "");
-const categories = ["All", "Roller", "Zebra", "Wooden", "Venetian", "Bamboo", "PVC", "Vertical", "Motorised", "Roman", "Pleated", "Panel Track", "Outdoor", "Curtain Tracks", "Skylight", "Insect Screen", "Sheer"] as const;
+const categories = ["All", "Roller", "Zebra", "Wooden", "Venetian", "Bamboo", "PVC", "Vertical", "Motorised", "Roman", "Pleated", "Panel Track", "Outdoor", "Curtain Tracks", "Skylight", "Insect Screen", "Sheer", "Monsoon"] as const;
 const videoCategories = new Set(["Roller", "Zebra", "Wooden", "Venetian", "Bamboo", "PVC", "Vertical", "Motorised", "Roman", "Pleated", "Panel Track", "Outdoor"]);
 
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
