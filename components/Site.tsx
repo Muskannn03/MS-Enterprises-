@@ -336,7 +336,21 @@ export default function Site() {
               >
                 <div>
                   <div className="relative">
-                    <Visual p={lead} className="aspect-[4/3]" />
+                    {category === "Roller" ? (
+                      <div className="relative aspect-[4/3] overflow-hidden bg-sand/30">
+                        <video
+                          src="/videos/roller-blinds.mp4"
+                          poster="/images/roller-blinds.jpg"
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <Visual p={lead} className="aspect-[4/3]" />
+                    )}
                     <span className="absolute top-3 left-3 bg-ivory/95 px-2.5 py-1 text-[11px] uppercase tracking-wider font-medium text-brown">
                       {category}
                     </span>
