@@ -297,7 +297,7 @@ export default function Site() {
                   <p className="text-sm text-ink/75 mt-1">Established</p>
                 </div>
                 <Stat n={23} suffix="+" label="Years of experience" />
-                <Stat n={6} suffix="+" label="Product categories" />
+                <Stat n={120} suffix="+" label="Product categories" />
                 <Stat n={85} suffix="%" label="Response rate" />
               </div>
             </Reveal>
