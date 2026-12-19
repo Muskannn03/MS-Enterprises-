@@ -10,6 +10,14 @@ const categoryImages:Partial<Record<Category,string>>={
   PVC:"/images/pvc-blinds.jpg",
   Vertical:"/images/vertical-blinds.jpg",
   Motorised:"/images/app-living-rooms.jpg",
+  Roman:"/images/roman-blinds.jpg",
+  Pleated:"/images/pleated-blinds.jpg",
+  "Panel Track":"/images/panel-track-blinds.jpg",
+  Outdoor:"/images/app-balconies.jpg",
+  "Curtain Tracks":"/images/curtain-tracks.jpg",
+  Skylight:"/images/skylight-blinds.jpg",
+  "Insect Screen":"/images/insect-screen.jpg",
+  Sheer:"/images/sheer-blinds.jpg",
 };
 const p=(category:Category,list:[string,string][]):Product[]=>list.map(([name,text])=>({category,name,text,image:categoryImages[category]}));
 export const products:Product[]=[
