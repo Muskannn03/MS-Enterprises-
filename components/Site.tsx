@@ -336,11 +336,11 @@ export default function Site() {
               >
                 <div>
                   <div className="relative">
-                    {category === "Roller" ? (
+                    {category === "Roller" || category === "Zebra" ? (
                       <div className="relative aspect-[4/3] overflow-hidden bg-sand/30">
                         <video
-                          src="/videos/roller-blinds.mp4"
-                          poster="/images/roller-blinds.jpg"
+                          src={`/videos/${category.toLowerCase()}-blinds.mp4`}
+                          poster={`/images/${category.toLowerCase()}-blinds.jpg`}
                           autoPlay
                           loop
                           muted
