@@ -131,7 +131,7 @@ export default function Site() {
     <MotionConfig reducedMotion="user">
       {/* Header */}
       <header className="sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-taupe/25">
-        <nav className="max-w-6xl mx-auto px-5 sm:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+        <nav className="max-w-6xl mx-auto px-5 sm:px-8 py-2.5 flex items-center justify-between gap-4">
           <a href="#home" className="flex items-center gap-3 leading-none">
             <img
               src="/images/logo.png"
@@ -193,7 +193,7 @@ export default function Site() {
 
       <main>
         {/* Hero */}
-        <section id="home" className="wrap grid md:grid-cols-2 gap-12 lg:gap-16 items-center !py-14 md:!py-24">
+        <section id="home" className="wrap grid md:grid-cols-2 gap-10 lg:gap-14 items-center !py-8 md:!py-12">
           <Reveal>
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-sand/80 text-brown text-xs font-medium uppercase tracking-widest mb-6">
               <MapPin size={13} /> Mumbai&apos;s Trusted Blind Specialists
