@@ -213,20 +213,6 @@ export default function Site() {
                 Request a Quote
               </a>
             </div>
-            <div className="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-taupe/30 text-sm">
-              <div>
-                <p className="font-display text-2xl text-brown">2003</p>
-                <p className="text-ink/70">Established</p>
-              </div>
-              <div>
-                <p className="font-display text-2xl text-brown">7+</p>
-                <p className="text-ink/70">Blind Types</p>
-              </div>
-              <div>
-                <p className="font-display text-2xl text-brown">4.0/5</p>
-                <p className="text-ink/70">Buyer Rating</p>
-              </div>
-            </div>
           </Reveal>
 
           {/* Interactive Window Simulator */}
