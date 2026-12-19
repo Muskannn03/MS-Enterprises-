@@ -46,19 +46,6 @@ function Stat({ n, suffix = "", label }: { n: number; suffix?: string; label: st
   const [val, setVal] = useState(0);
 
   useEffect(() => {
-    if (!autoBlind) return;
-    let dir = 1;
-    const id = setInterval(() => {
-      setDrop((prev) => {
-        if (prev >= 88) dir = -1;
-        else if (prev <= 12) dir = 1;
-        return prev + dir;
-      });
-    }, 45);
-    return () => clearInterval(id);
-  }, [autoBlind]);
-
-  useEffect(() => {
     if (!inView) return;
     const t0 = performance.now();
     let id = 0;
