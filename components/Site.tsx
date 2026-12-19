@@ -72,15 +72,15 @@ function Stat({ n, suffix = "", label }: { n: number; suffix?: string; label: st
 export default function Site() {
   const [drop, setDrop] = useState(46);
   const [autoBlind, setAutoBlind] = useState(true);
+  const dirRef = useRef(1);
 
   useEffect(() => {
     if (!autoBlind) return;
-    let dir = 1;
     const id = setInterval(() => {
       setDrop((prev) => {
-        if (prev >= 88) dir = -1;
-        else if (prev <= 12) dir = 1;
-        return prev + dir;
+        if (prev >= 88) dirRef.current = -1;
+        else if (prev <= 12) dirRef.current = 1;
+        return prev + dirRef.current;
       });
     }, 45);
     return () => clearInterval(id);
