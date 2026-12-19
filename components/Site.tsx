@@ -72,18 +72,19 @@ function Stat({ n, suffix = "", label }: { n: number; suffix?: string; label: st
 export default function Site() {
   const [drop, setDrop] = useState(46);
   const [autoBlind, setAutoBlind] = useState(true);
-  const dirRef = useRef(1);
 
   useEffect(() => {
     if (!autoBlind) return;
-    const id = setInterval(() => {
-      setDrop((prev) => {
-        if (prev >= 88) dirRef.current = -1;
-        else if (prev <= 12) dirRef.current = 1;
-        return prev + dirRef.current;
-      });
-    }, 45);
-    return () => clearInterval(id);
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const elapsed = (t - t0) / 1000;
+      const pct = Math.round(54 + 46 * Math.sin(elapsed * 1.1));
+      setDrop(pct);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [autoBlind]);
   const [filter, setFilter] = useState<string>("All");
   const [open, setOpen] = useState(false);
