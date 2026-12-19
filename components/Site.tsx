@@ -22,7 +22,7 @@ import Visual, { textures } from "./Visual";
 
 const nav = ["About", "Products", "Applications", "Gallery", "Reviews", "Contact"];
 const gallery = [0, 6, 9, 11, 14, 18, 22, 23].map((i) => products[i]).filter(Boolean);
-const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919920142480").replace(/\D/g, "");
+const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || process.env.NEXT_PUBLIC_WHATSAPP || "919920142480").replace(/\D/g, "");
 const categories = ["All", "Monsoon", "Bamboo", "Curtain Tracks", "Insect Screen", "Motorised", "Outdoor", "Panel Track", "Pleated", "PVC", "Roller", "Roller Motorised", "Roman", "Roman Motorised", "Sheer", "Skylight", "Venetian", "Vertical", "Wooden", "Wooden Manual", "Wooden Motorised", "Zebra"] as const;
 const videoCategories = new Set(["Roller", "Roller Motorised", "Zebra", "Wooden", "Wooden Manual", "Wooden Motorised", "Venetian", "Bamboo", "PVC", "Vertical", "Motorised", "Roman", "Pleated", "Panel Track", "Outdoor", "Curtain Tracks", "Skylight", "Insect Screen", "Sheer", "Monsoon"]);
 
@@ -71,10 +71,9 @@ function Stat({ n, suffix = "", label }: { n: number; suffix?: string; label: st
 
 export default function Site() {
   const [drop, setDrop] = useState(46);
-  const [autoBlind, setAutoBlind] = useState(true);
 
   useEffect(() => {
-    if (!autoBlind) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const t0 = performance.now();
     const tick = (t: number) => {
@@ -85,7 +84,7 @@ export default function Site() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [autoBlind]);
+  }, []);
   const [filter, setFilter] = useState<string>("All");
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<Product | null>(null);
@@ -94,20 +93,8 @@ export default function Site() {
   const [status, setStatus] = useState("");
   const [fbStars, setFbStars] = useState(5);
   const [fbSent, setFbSent] = useState(false);
+  const [fbError, setFbError] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    if (!autoBlind) return;
-    let dir = 1;
-    const id = setInterval(() => {
-      setDrop((prev) => {
-        if (prev >= 88) dir = -1;
-        else if (prev <= 12) dir = 1;
-        return prev + dir;
-      });
-    }, 45);
-    return () => clearInterval(id);
-  }, [autoBlind]);
 
   useEffect(() => {
     const d = dialog.current;
@@ -138,7 +125,10 @@ export default function Site() {
           ? "Thank you — your enquiry has been sent. We will respond shortly."
           : data?.message || "Please check your details and try again."
       );
-      if (r.ok) f.reset();
+      if (r.ok) {
+        f.reset();
+        setPick("");
+      }
     } catch {
       setStatus("Could not send right now. Please try again.");
     } finally {
@@ -357,7 +347,7 @@ export default function Site() {
                 key={category}
                 className={`group bg-white p-4 transition-shadow ${
                   isSpeciality
-                    ? "md:col-span-2 grid md:grid-cols-12 md:gap-8 md:p-6 md:items-center border border-brown/35 shadow-md hover:shadow-lg"
+                    ? "sm:col-span-2 lg:col-span-3 grid md:grid-cols-12 md:gap-8 md:p-6 md:items-center border border-brown/35 shadow-md hover:shadow-lg"
                     : "flex flex-col border border-taupe/25 shadow-sm hover:shadow-md"
                 }`}
               >
@@ -367,7 +357,7 @@ export default function Site() {
                       <div className="relative aspect-[4/3] overflow-hidden bg-sand/30">
                         <video
                           src={`/videos/${category.toLowerCase().replace(/\s+/g, "-")}-blinds.mp4`}
-                          poster={lead.image || `/images/${category.toLowerCase()}-blinds.jpg`}
+                          poster={lead.image || `/images/${category.toLowerCase().replace(/\s+/g, "-")}-blinds.jpg`}
                           autoPlay
                           loop
                           muted
@@ -560,6 +550,15 @@ export default function Site() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
+                const fd = new FormData(e.currentTarget);
+                const name = String(fd.get("fbName") ?? "").trim();
+                const message = String(fd.get("fbMessage") ?? "").trim();
+                if (!name || !message) {
+                  setFbSent(false);
+                  setFbError("Please enter your name and feedback message.");
+                  return;
+                }
+                setFbError("");
                 setFbSent(true);
                 e.currentTarget.reset();
               }}
@@ -572,10 +571,13 @@ export default function Site() {
                     <button
                       key={n}
                       type="button"
+                      role="radio"
+                      aria-checked={n === fbStars}
                       aria-label={`${n} star${n > 1 ? "s" : ""}`}
                       onClick={() => {
                         setFbStars(n);
                         setFbSent(false);
+                        setFbError("");
                       }}
                       className="p-0.5 text-brown hover:scale-110 transition-transform"
                     >
@@ -619,9 +621,14 @@ export default function Site() {
                 <button type="submit" className="btn !py-2 !px-5 text-xs">
                   Submit Feedback
                 </button>
+                {fbError && (
+                  <p role="alert" className="text-xs text-red-700 font-medium">
+                    {fbError}
+                  </p>
+                )}
                 {fbSent && (
                   <p role="status" className="text-xs text-brown font-medium">
-                    Thank you! Your {fbStars}-star feedback has been recorded.
+                    Thank you for your {fbStars}-star feedback! Reviews are moderated before being published.
                   </p>
                 )}
               </div>
@@ -680,7 +687,7 @@ export default function Site() {
               <a
                 className="btn mt-8"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 href={`https://wa.me/${wa}?text=${encodeURIComponent(
                   `Hello M S Enterprises, I would like a quote${pick ? ` for ${pick}` : ""}.`
                 )}`}
@@ -744,11 +751,25 @@ export default function Site() {
                   className="field mt-1 text-sm bg-white"
                 >
                   <option value="">Not sure yet</option>
-                  {products.map((p) => (
-                    <option key={p.name} value={p.name}>
-                      {p.name}
-                    </option>
-                  ))}
+                  <optgroup label="Categories">
+                    {categories
+                      .filter((c) => c !== "All")
+                      .map((c) => {
+                        const label = `${c} Blinds`;
+                        return (
+                          <option key={label} value={label}>
+                            {label}
+                          </option>
+                        );
+                      })}
+                  </optgroup>
+                  <optgroup label="Specific Styles">
+                    {products.map((p) => (
+                      <option key={p.name} value={p.name}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </optgroup>
                 </select>
               </label>
             </div>
@@ -774,7 +795,7 @@ export default function Site() {
               />
             </label>
 
-            <input name="website" tabIndex={-1} autoComplete="off" className="hidden" />
+            <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button className="btn" disabled={busy}>
@@ -813,6 +834,9 @@ export default function Site() {
       <dialog
         ref={dialog}
         onClose={() => setView(null)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setView(null);
+        }}
         className="w-[min(92vw,38rem)] bg-ivory p-6 border border-taupe/40 shadow-2xl backdrop:bg-ink/75 backdrop:backdrop-blur-sm"
       >
         {view && (
