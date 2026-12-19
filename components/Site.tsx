@@ -222,7 +222,7 @@ export default function Site() {
 
       <main>
         {/* Hero */}
-        <section id="home" className="wrap grid md:grid-cols-2 gap-10 lg:gap-14 items-center !py-8 md:!py-12">
+        <section id="home" className="wrap grid md:grid-cols-2 gap-10 lg:gap-14 items-center min-h-[calc(100vh-4.5rem)] !py-8 md:!py-12">
           <Reveal>
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-sand/80 text-brown text-xs font-medium uppercase tracking-widest mb-6">
               <MapPin size={13} /> Mumbai&apos;s Trusted Blind Specialists
