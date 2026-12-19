@@ -23,7 +23,7 @@ import Visual, { textures } from "./Visual";
 const nav = ["About", "Products", "Applications", "Gallery", "Reviews", "Contact"];
 const gallery = [0, 6, 9, 11, 14, 18, 22, 23].map((i) => products[i]).filter(Boolean);
 const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919920142480").replace(/\D/g, "");
-const categories = ["All", "Bamboo", "Curtain Tracks", "Insect Screen", "Monsoon", "Motorised", "Outdoor", "Panel Track", "Pleated", "PVC", "Roller", "Roller Motorised", "Roman", "Roman Motorised", "Sheer", "Skylight", "Venetian", "Vertical", "Wooden", "Wooden Manual", "Wooden Motorised", "Zebra"] as const;
+const categories = ["All", "Monsoon", "Bamboo", "Curtain Tracks", "Insect Screen", "Motorised", "Outdoor", "Panel Track", "Pleated", "PVC", "Roller", "Roller Motorised", "Roman", "Roman Motorised", "Sheer", "Skylight", "Venetian", "Vertical", "Wooden", "Wooden Manual", "Wooden Motorised", "Zebra"] as const;
 const videoCategories = new Set(["Roller", "Zebra", "Wooden", "Venetian", "Bamboo", "PVC", "Vertical", "Motorised", "Roman", "Pleated", "Panel Track", "Outdoor", "Curtain Tracks", "Skylight", "Insect Screen", "Sheer", "Monsoon"]);
 
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -366,38 +366,45 @@ export default function Site() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 key={category}
-                className={`group bg-white p-4 flex flex-col transition-shadow ${
+                className={`group bg-white p-4 transition-shadow ${
                   isSpeciality
-                    ? "border border-brown/35 shadow-md hover:shadow-lg"
-                    : "border border-taupe/25 shadow-sm hover:shadow-md"
+                    ? "md:col-span-2 grid md:grid-cols-12 md:gap-8 md:p-6 md:items-center border border-brown/35 shadow-md hover:shadow-lg"
+                    : "flex flex-col border border-taupe/25 shadow-sm hover:shadow-md"
                 }`}
               >
-                <div className="relative">
-                  {videoCategories.has(category) ? (
-                    <div className="relative aspect-[4/3] overflow-hidden bg-sand/30">
-                      <video
-                        src={`/videos/${category.toLowerCase().replace(/\s+/g, "-")}-blinds.mp4`}
-                        poster={lead.image || `/images/${category.toLowerCase()}-blinds.jpg`}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  ) : (
-                    <Visual p={lead} className="aspect-[4/3]" />
-                  )}
-                  <span className="absolute top-3 left-3 bg-ivory/95 px-2.5 py-1 text-[11px] uppercase tracking-wider font-medium text-brown">
-                    {isSpeciality ? "Monsoon • Our Speciality" : category}
-                  </span>
+                <div className={isSpeciality ? "md:col-span-7" : ""}>
+                  <div className="relative">
+                    {videoCategories.has(category) ? (
+                      <div className="relative aspect-[4/3] overflow-hidden bg-sand/30">
+                        <video
+                          src={`/videos/${category.toLowerCase().replace(/\s+/g, "-")}-blinds.mp4`}
+                          poster={lead.image || `/images/${category.toLowerCase()}-blinds.jpg`}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <Visual p={lead} className="aspect-[4/3]" />
+                    )}
+                    <span className="absolute top-3 left-3 bg-ivory/95 px-2.5 py-1 text-[11px] uppercase tracking-wider font-medium text-brown">
+                      {isSpeciality ? "Monsoon • Our Speciality" : category}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex flex-col flex-1">
+                <div className={isSpeciality ? "md:col-span-5 flex flex-col justify-between h-full" : "flex flex-col flex-1"}>
                   <div>
-                    <h3 className="font-display text-2xl mt-4 text-ink">
+                    {isSpeciality && (
+                      <span className="inline-block mt-4 md:mt-0 text-[11px] uppercase tracking-[0.2em] text-brown font-medium">
+                        Signature Speciality
+                      </span>
+                    )}
+                    <h3 className={`font-display text-ink ${isSpeciality ? "text-3xl md:text-4xl mt-1.5" : "text-2xl mt-4"}`}>
                       {category} Blinds
                     </h3>
-                    <p className="my-2 text-sm text-ink/75 leading-relaxed">
+                    <p className={`my-2 text-ink/75 leading-relaxed ${isSpeciality ? "text-base mt-3" : "text-sm"}`}>
                       {lead.text}
                     </p>
                     <div className="flex flex-wrap gap-1.5 mt-3 mb-4">
