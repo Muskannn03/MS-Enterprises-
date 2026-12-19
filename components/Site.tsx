@@ -160,7 +160,7 @@ export default function Site() {
     <MotionConfig reducedMotion="user">
       {/* Header */}
       <header className="sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-taupe/25">
-        <nav className="max-w-6xl mx-auto px-5 sm:px-8 py-2.5 flex items-center justify-between gap-4">
+        <nav className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 py-2.5 flex items-center justify-between gap-4">
           <a href="#home" className="flex items-center gap-3 leading-none">
             <img
               src="/images/logo.png"
@@ -792,7 +792,7 @@ export default function Site() {
 
       {/* Footer */}
       <footer className="bg-ink text-ivory border-t border-taupe/20">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ivory/75">
+        <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ivory/75">
           <div className="flex items-center gap-3">
             <img
               src="/images/logo.png"
