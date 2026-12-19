@@ -160,7 +160,7 @@ export default function Site() {
     <MotionConfig reducedMotion="user">
       {/* Header */}
       <header className="sticky top-0 z-30 bg-ivory/90 backdrop-blur-md border-b border-taupe/25">
-        <nav className="max-w-6xl mx-auto px-5 sm:px-8 py-2.5 flex items-center justify-between gap-4">
+        <nav className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 py-2.5 flex items-center justify-between gap-4">
           <a href="#home" className="flex items-center gap-3 leading-none">
             <img
               src="/images/logo.png"
@@ -222,7 +222,7 @@ export default function Site() {
 
       <main>
         {/* Hero */}
-        <section id="home" className="wrap grid md:grid-cols-2 gap-10 lg:gap-14 items-center !py-8 md:!py-12">
+        <section id="home" className="wrap grid md:grid-cols-2 gap-10 lg:gap-14 items-center min-h-[calc(100vh-4.5rem)] !py-8 md:!py-12">
           <Reveal>
             <span className="inline-flex items-center gap-2 px-3 py-1 bg-sand/80 text-brown text-xs font-medium uppercase tracking-widest mb-6">
               <MapPin size={13} /> Mumbai&apos;s Trusted Blind Specialists
@@ -256,21 +256,9 @@ export default function Site() {
               />
             </div>
             <div className="mt-4 flex items-center justify-between text-xs uppercase tracking-wider text-ink/70">
-              <span>Interactive Zebra Blind Preview</span>
-              <span className="font-medium text-brown">{Math.round(drop)}% lowered</span>
+              <span>Zebra Blinds • Light &amp; Privacy Control</span>
+              <span className="font-medium text-brown">Custom-Fitted in Mumbai</span>
             </div>
-            <input
-              aria-label="Lower the blind"
-              type="range"
-              min="0"
-              max="100"
-              value={drop}
-              onChange={(e) => {
-                setAutoBlind(false);
-                setDrop(+e.target.value);
-              }}
-              className="w-full mt-2 accent-brown cursor-pointer"
-            />
           </div>
         </section>
 
@@ -804,7 +792,7 @@ export default function Site() {
 
       {/* Footer */}
       <footer className="bg-ink text-ivory border-t border-taupe/20">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ivory/75">
+        <div className="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ivory/75">
           <div className="flex items-center gap-3">
             <img
               src="/images/logo.png"
