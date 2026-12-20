@@ -268,7 +268,29 @@ export default function Site() {
 
           {/* Interactive Window Simulator */}
           <div className="bg-white p-4 sm:p-5 shadow-xl border border-taupe/20">
-            <div className="relative h-[24rem] sm:h-[27rem] border-[8px] border-ivory overflow-hidden bg-gradient-to-b from-[#b9cdd3] via-[#dce3de] to-[#e9e2cf]">
+            <div className="relative h-[24rem] sm:h-[27rem] border-[8px] border-ivory overflow-hidden bg-gradient-to-b from-[#9ec4d6] via-[#d7e5e4] to-[#f2e7cf]">
+              <svg
+                viewBox="0 0 400 320"
+                preserveAspectRatio="xMidYMid slice"
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full"
+              >
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#9bc2d4" />
+                    <stop offset="60%" stopColor="#dce7e2" />
+                    <stop offset="100%" stopColor="#f3e7cf" />
+                  </linearGradient>
+                </defs>
+                <rect width="400" height="320" fill="url(#skyGrad)" />
+                <circle cx="305" cy="72" r="28" fill="#fff6d6" opacity="0.9" />
+                <ellipse cx="110" cy="78" rx="46" ry="14" fill="#ffffff" opacity="0.65" />
+                <ellipse cx="140" cy="74" rx="30" ry="11" fill="#ffffff" opacity="0.7" />
+                <ellipse cx="255" cy="105" rx="38" ry="11" fill="#ffffff" opacity="0.5" />
+                <path d="M0 225 Q95 175 190 215 T400 205 L400 320 L0 320 Z" fill="#9fb0a1" opacity="0.65" />
+                <path d="M0 250 Q120 210 240 245 T400 235 L400 320 L0 320 Z" fill="#7c917e" opacity="0.8" />
+                <path d="M0 278 Q150 252 290 275 T400 268 L400 320 L0 320 Z" fill="#5e715f" />
+              </svg>
               <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-2 bg-white/90 shadow-sm" />
               <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2 bg-white/90 shadow-sm" />
               <div
