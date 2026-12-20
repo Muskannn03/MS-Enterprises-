@@ -21,7 +21,19 @@ import { products, type Product } from "@/data/products";
 import Visual, { textures } from "./Visual";
 
 const nav = ["About", "Products", "Applications", "Gallery", "Reviews", "Contact"];
-const gallery = [0, 6, 9, 11, 14, 18, 22, 23].map((i) => products[i]).filter(Boolean);
+const galleryNames = [
+  "Clear PVC Monsoon Blinds",
+  "Translucent Roller Blinds",
+  "Roller Zebra Blinds",
+  "Ladder-Tape Wooden Blinds",
+  "PVC Vertical Blinds",
+  "Bamboo Roller Blinds",
+  "Classic Roman Blinds",
+  "Custom Printed Roller Blinds",
+];
+const gallery = galleryNames
+  .map((name) => products.find((p) => p.name === name))
+  .filter((p): p is Product => Boolean(p));
 const waRaw = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || process.env.NEXT_PUBLIC_WHATSAPP || "919920142480").replace(/\D/g, "");
 const wa = waRaw.length >= 7 && waRaw.length <= 15 ? waRaw : "";
 const categories = ["All", "Monsoon", "Bamboo", "Curtain Tracks", "Honeycomb", "Insect Screen", "Motorised", "Outdoor", "Panel Track", "Pleated", "Printed Roller", "PVC", "Roller", "Roller Motorised", "Roman", "Roman Motorised", "Sheer", "Skylight", "Venetian", "Vertical", "Wooden", "Wooden Manual", "Wooden Motorised", "Zebra"] as const;
