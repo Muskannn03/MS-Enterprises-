@@ -22,7 +22,8 @@ import Visual, { textures } from "./Visual";
 
 const nav = ["About", "Products", "Applications", "Gallery", "Reviews", "Contact"];
 const gallery = [0, 6, 9, 11, 14, 18, 22, 23].map((i) => products[i]).filter(Boolean);
-const wa = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || process.env.NEXT_PUBLIC_WHATSAPP || "919920142480").replace(/\D/g, "");
+const waRaw = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || process.env.NEXT_PUBLIC_WHATSAPP || "919920142480").replace(/\D/g, "");
+const wa = waRaw.length >= 7 && waRaw.length <= 15 ? waRaw : "";
 const categories = ["All", "Monsoon", "Bamboo", "Curtain Tracks", "Honeycomb", "Insect Screen", "Motorised", "Outdoor", "Panel Track", "Pleated", "Printed Roller", "PVC", "Roller", "Roller Motorised", "Roman", "Roman Motorised", "Sheer", "Skylight", "Venetian", "Vertical", "Wooden", "Wooden Manual", "Wooden Motorised", "Zebra"] as const;
 const videoCategories = new Set(["Roller", "Roller Motorised", "Printed Roller", "Zebra", "Wooden", "Wooden Manual", "Wooden Motorised", "Venetian", "Bamboo", "PVC", "Vertical", "Motorised", "Roman", "Roman Motorised", "Pleated", "Panel Track", "Outdoor", "Curtain Tracks", "Skylight", "Insect Screen", "Sheer", "Monsoon", "Honeycomb"]);
 
@@ -102,6 +103,15 @@ export default function Site() {
     if (!view && d?.open) d.close();
   }, [view]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const enquire = (name: string) => {
     setPick(name);
     setView(null);
@@ -110,14 +120,23 @@ export default function Site() {
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const f = e.currentTarget;
+    const payload = Object.fromEntries(new FormData(f));
+    const name = String(payload.name ?? "").trim();
+    const phone = String(payload.phone ?? "").trim();
+    const email = String(payload.email ?? "").trim();
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (!name || !/^[+]?[\d\s()-]+$/.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 20 || !email) {
+      setStatus("Enter your name, a valid phone number and a valid email.");
+      return;
+    }
     setBusy(true);
     setStatus("");
-    const f = e.currentTarget;
     try {
       const r = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(f))),
+        body: JSON.stringify(payload),
       });
       const data = await r.json().catch(() => null);
       setStatus(
@@ -358,6 +377,7 @@ export default function Site() {
                         <video
                           src={`/videos/${category.toLowerCase().replace(/\s+/g, "-")}-blinds.mp4`}
                           poster={lead.image || `/images/${category.toLowerCase().replace(/\s+/g, "-")}-blinds.jpg`}
+                          preload="metadata"
                           autoPlay
                           loop
                           muted
@@ -711,6 +731,7 @@ export default function Site() {
                   name="name"
                   type="text"
                   required
+                  autoComplete="name"
                   maxLength={100}
                   placeholder="Your name"
                   className="field mt-1 text-sm"
@@ -721,8 +742,10 @@ export default function Site() {
                 <input
                   name="phone"
                   type="tel"
+                  inputMode="tel"
                   required
-                  maxLength={100}
+                  autoComplete="tel"
+                  maxLength={30}
                   placeholder="+91 98XXX XXXXX"
                   className="field mt-1 text-sm"
                 />
@@ -736,7 +759,8 @@ export default function Site() {
                   name="email"
                   type="email"
                   required
-                  maxLength={100}
+                  autoComplete="email"
+                  maxLength={154}
                   placeholder="you@example.com"
                   className="field mt-1 text-sm"
                 />
