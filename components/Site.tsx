@@ -388,13 +388,12 @@ export default function Site() {
                     </p>
                     <div className="flex flex-wrap gap-1.5 mt-3 mb-4">
                       {items.map((item) => (
-                        <button
+                        <span
                           key={item.name}
-                          onClick={() => setView(item)}
-                          className="text-xs px-2.5 py-1 bg-ivory border border-taupe/30 text-ink/80 hover:border-brown hover:text-brown transition-colors text-left"
+                          className="text-xs px-2.5 py-1 bg-ivory border border-taupe/30 text-ink/80 text-left select-none"
                         >
                           {item.name}
-                        </button>
+                        </span>
                       ))}
                     </div>
                   </div>
