@@ -23,6 +23,7 @@ const categoryImages:Partial<Record<Category,string>>={
   "Insect Screen":"/images/insect-screen.jpg",
   Sheer:"/images/sheer-blinds.jpg",
   Monsoon:"/images/monsoon-blinds.jpg",
+  Honeycomb:"/images/honeycomb-blinds.jpg",
 };
 const p=(category:Category,list:[string,string][]):Product[]=>list.map(([name,text])=>({category,name,text,image:categoryImages[category]}));
 export const products:Product[]=[
