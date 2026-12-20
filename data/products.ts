@@ -1,5 +1,5 @@
 // To add a real photo: put it in public/images and set image: "/images/name.jpg"
-export type Category="Roller"|"Roller Motorised"|"Zebra"|"Wooden"|"Wooden Motorised"|"Wooden Manual"|"Venetian"|"Bamboo"|"PVC"|"Vertical"|"Motorised"|"Roman"|"Roman Motorised"|"Pleated"|"Panel Track"|"Outdoor"|"Curtain Tracks"|"Skylight"|"Insect Screen"|"Sheer"|"Monsoon";
+export type Category="Roller"|"Roller Motorised"|"Zebra"|"Wooden"|"Wooden Motorised"|"Wooden Manual"|"Venetian"|"Bamboo"|"PVC"|"Vertical"|"Motorised"|"Roman"|"Roman Motorised"|"Pleated"|"Panel Track"|"Outdoor"|"Curtain Tracks"|"Skylight"|"Insect Screen"|"Sheer"|"Monsoon"|"Honeycomb";
 export type Product={name:string;category:Category;text:string;image?:string};
 const categoryImages:Partial<Record<Category,string>>={
   Roller:"/images/roller-blinds.jpg",
@@ -23,6 +23,7 @@ const categoryImages:Partial<Record<Category,string>>={
   "Insect Screen":"/images/insect-screen.jpg",
   Sheer:"/images/sheer-blinds.jpg",
   Monsoon:"/images/monsoon-blinds.jpg",
+  Honeycomb:"/images/honeycomb-blinds.jpg",
 };
 const p=(category:Category,list:[string,string][]):Product[]=>list.map(([name,text])=>({category,name,text,image:categoryImages[category]}));
 export const products:Product[]=[
@@ -46,4 +47,5 @@ export const products:Product[]=[
 ...p("Skylight",[["Skylight Blinds","Tensioned roof-window blinds to control overhead glare and heat."],["Motorised Skylight Shades","Remote-operated shading for high or angled skylights."]]),
 ...p("Insect Screen",[["Pleated Insect Screen Blinds","Retractable mesh screens that keep insects out while letting air in."],["Roller Mosquito Screens","Neat roll-up insect protection for windows and doors."]]),
 ...p("Sheer",[["Sheer Elegance Blinds","Soft, translucent fabric vanes for gentle daylight diffusion."],["Daylight Sheer Shades","Airy, curtain-like shading with clean blind control."]]),
-...p("Monsoon",[["Clear PVC Monsoon Blinds","Our signature speciality — crystal-clear, heavy-duty waterproof roll-up blinds engineered for heavy Mumbai monsoons and high-rise winds. Keep your balconies, terraces, and outdoor sit-outs completely dry while preserving natural light and open views."],["Heavy-Duty Monsoon Balcony Blinds","Wind-guided exterior rain blinds engineered for Mumbai balconies, terraces, and verandas."]])];
+...p("Monsoon",[["Clear PVC Monsoon Blinds","Our signature speciality — crystal-clear, heavy-duty waterproof roll-up blinds engineered for heavy Mumbai monsoons and high-rise winds. Keep your balconies, terraces, and outdoor sit-outs completely dry while preserving natural light and open views."],["Heavy-Duty Monsoon Balcony Blinds","Wind-guided exterior rain blinds engineered for Mumbai balconies, terraces, and verandas."]]),
+...p("Honeycomb",[["Honeycomb Cellular Blinds","Insulating cellular pleated blinds that trap air for thermal comfort and acoustic softness."],["Blackout Honeycomb Blinds","Light-blocking cellular shades ideal for bedrooms and media rooms."]])];
