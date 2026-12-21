@@ -23,6 +23,7 @@ import Visual, { textures } from "./Visual";
 const nav = ["About", "Products", "Applications", "Gallery", "Reviews", "Contact"];
 const galleryNames = [
   "Clear PVC Monsoon Blinds",
+  "Heavy-Duty Monsoon Balcony Blinds",
   "Translucent Roller Blinds",
   "Roller Zebra Blinds",
   "Ladder-Tape Wooden Blinds",
@@ -662,7 +663,7 @@ export default function Site() {
               Click any swatch to inspect details
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {gallery.map((p) => (
               <button
                 key={p.name}
