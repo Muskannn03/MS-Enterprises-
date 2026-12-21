@@ -37,7 +37,7 @@ const gallery = galleryNames
 const waRaw = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || process.env.NEXT_PUBLIC_WHATSAPP || "919920142480").replace(/\D/g, "");
 const wa = waRaw.length >= 7 && waRaw.length <= 15 ? waRaw : "";
 const categories = ["All", "Monsoon", "Bamboo", "Curtain Tracks", "Honeycomb", "Insect Screen", "Motorised", "Outdoor", "Panel Track", "Pleated", "Printed Roller", "PVC", "Roller", "Roller Motorised", "Roman", "Roman Motorised", "Sheer", "Skylight", "Venetian", "Vertical", "Wooden", "Wooden Manual", "Wooden Motorised", "Zebra"] as const;
-const videoCategories = new Set(["Roller", "Roller Motorised", "Printed Roller", "Zebra", "Wooden", "Wooden Manual", "Wooden Motorised", "Venetian", "Bamboo", "PVC", "Vertical", "Motorised", "Roman", "Roman Motorised", "Pleated", "Panel Track", "Outdoor", "Curtain Tracks", "Skylight", "Insect Screen", "Sheer", "Monsoon", "Honeycomb"]);
+const videoCategories = new Set(["Roller", "Roller Motorised", "Printed Roller", "Zebra", "Wooden", "Wooden Manual", "Wooden Motorised", "Venetian", "Bamboo", "PVC", "Vertical", "Motorised", "Roman", "Roman Motorised", "Pleated", "Panel Track", "Outdoor", "Curtain Tracks", "Skylight", "Insect Screen", "Sheer", "Honeycomb"]);
 
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
