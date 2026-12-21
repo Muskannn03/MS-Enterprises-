@@ -674,16 +674,7 @@ export default function Site() {
                   onClick={() => setView(p)}
                 >
                   <div className="relative">
-                    {isHeavyMonsoon ? (
-                      <LazyVideo
-                        src="/videos/monsoon-blinds.mp4"
-                        poster={p.image || "/images/monsoon-blinds.jpg"}
-                        alt={p.name}
-                        className="aspect-square"
-                      />
-                    ) : (
-                      <Visual p={p} className="aspect-square" />
-                    )}
+                    <Visual p={p} className="aspect-square" />
                     {isHeavyMonsoon && (
                       <span className="absolute top-2.5 left-2.5 bg-ivory/95 px-2.5 py-1 text-[10px] uppercase tracking-wider font-medium text-brown shadow-sm">
                         Our Speciality
