@@ -89,7 +89,7 @@ function Stat({ n, suffix = "", label }: { n: number; suffix?: string; label: st
   );
 }
 
-function LazyVideo({ src, poster, alt }: { src: string; poster: string; alt: string }) {
+function LazyVideo({ src, poster, alt, className = "aspect-[4/3]" }: { src: string; poster: string; alt: string; className?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [activated, setActivated] = useState(false);
@@ -119,7 +119,7 @@ function LazyVideo({ src, poster, alt }: { src: string; poster: string; alt: str
   }, []);
 
   return (
-    <div ref={wrapRef} className="relative aspect-[4/3] overflow-hidden bg-sand/30">
+    <div ref={wrapRef} className={`relative ${className} overflow-hidden bg-sand/30`}>
       {activated ? (
         <video
           ref={videoRef}
@@ -664,19 +664,38 @@ export default function Site() {
             </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {gallery.map((p) => (
-              <button
-                key={p.name}
-                className="group relative text-left border border-taupe/25 overflow-hidden bg-white p-2 shadow-sm hover:shadow-md transition-shadow"
-                aria-label={`Enlarge ${p.name}`}
-                onClick={() => setView(p)}
-              >
-                <Visual p={p} className="aspect-square" />
-                <p className="mt-2 px-1 text-xs font-medium text-ink/80 truncate">
-                  {p.name}
-                </p>
-              </button>
-            ))}
+            {gallery.map((p) => {
+              const isHeavyMonsoon = p.name === "Heavy-Duty Monsoon Balcony Blinds";
+              return (
+                <button
+                  key={p.name}
+                  className="group relative text-left border border-taupe/25 overflow-hidden bg-white p-2 shadow-sm hover:shadow-md transition-shadow"
+                  aria-label={`Enlarge ${p.name}`}
+                  onClick={() => setView(p)}
+                >
+                  <div className="relative">
+                    {isHeavyMonsoon ? (
+                      <LazyVideo
+                        src="/videos/monsoon-blinds.mp4"
+                        poster={p.image || "/images/monsoon-blinds.jpg"}
+                        alt={p.name}
+                        className="aspect-square"
+                      />
+                    ) : (
+                      <Visual p={p} className="aspect-square" />
+                    )}
+                    {isHeavyMonsoon && (
+                      <span className="absolute top-2.5 left-2.5 bg-ivory/95 px-2.5 py-1 text-[10px] uppercase tracking-wider font-medium text-brown shadow-sm">
+                        Our Speciality
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-2 px-1 text-xs font-medium text-ink/80 truncate">
+                    {p.name}
+                  </p>
+                </button>
+              );
+            })}
           </div>
         </section>
 
