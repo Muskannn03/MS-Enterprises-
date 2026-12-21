@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { motion, MotionConfig, useInView } from "framer-motion";
 import {
   ArrowRight,
@@ -88,21 +88,102 @@ function Stat({ n, suffix = "", label }: { n: number; suffix?: string; label: st
   );
 }
 
+function LazyVideo({ src, poster, alt }: { src: string; poster: string; alt: string }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [activated, setActivated] = useState(false);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setActivated(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          setActivated(true);
+          videoRef.current?.play().catch(() => undefined);
+        } else {
+          videoRef.current?.pause();
+        }
+      },
+      { rootMargin: "250px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div ref={wrapRef} className="relative aspect-[4/3] overflow-hidden bg-sand/30">
+      {activated ? (
+        <video
+          ref={videoRef}
+          src={src}
+          poster={poster}
+          preload="metadata"
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-label={alt}
+          className="w-full h-full object-cover"
+        />
+      ) : (
+        <img
+          src={poster}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover"
+        />
+      )}
+    </div>
+  );
+}
+
 export default function Site() {
-  const [drop, setDrop] = useState(46);
+  const heroBlindRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
+    let pausedAt = 0;
     const t0 = performance.now();
+    let hiddenOffset = 0;
+
     const tick = (t: number) => {
-      const elapsed = (t - t0) / 1000;
-      const pct = 50 + 50 * Math.sin(elapsed * 1.1);
-      setDrop(pct);
+      const el = heroBlindRef.current;
+      if (el) {
+        const elapsed = (t - t0 - hiddenOffset) / 1000;
+        const pct = 50 + 50 * Math.sin(elapsed * 1.1);
+        el.style.height = `${pct}%`;
+      }
       raf = requestAnimationFrame(tick);
     };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        pausedAt = performance.now();
+        cancelAnimationFrame(raf);
+      } else {
+        if (pausedAt) {
+          hiddenOffset += performance.now() - pausedAt;
+          pausedAt = 0;
+        }
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, []);
   const [filter, setFilter] = useState<string>("All");
   const [open, setOpen] = useState(false);
@@ -173,15 +254,22 @@ export default function Site() {
     }
   };
 
-  const filteredProducts = products.filter((p) => filter === "All" || p.category === filter);
-  const groupedCategories = categories
-    .filter((c) => c !== "All" && (filter === "All" || filter === c))
-    .map((c) => {
-      const raw = products.filter((p) => p.category === c);
-      const items = [...raw].sort((a, b) => a.name.localeCompare(b.name));
-      return { category: c, lead: raw[0], items };
-    })
-    .filter((g) => g.lead);
+  const filteredProducts = useMemo(
+    () => products.filter((p) => filter === "All" || p.category === filter),
+    [filter]
+  );
+  const groupedCategories = useMemo(
+    () =>
+      categories
+        .filter((c) => c !== "All" && (filter === "All" || filter === c))
+        .map((c) => {
+          const raw = products.filter((p) => p.category === c);
+          const items = [...raw].sort((a, b) => a.name.localeCompare(b.name));
+          return { category: c, lead: raw[0], items };
+        })
+        .filter((g) => g.lead),
+    [filter]
+  );
 
   return (
     <MotionConfig reducedMotion="user">
@@ -192,6 +280,10 @@ export default function Site() {
             <img
               src="/images/logo.png"
               alt="M S Enterprises Logo"
+              width={502}
+              height={349}
+              fetchPriority="high"
+              decoding="async"
               className="h-11 w-auto object-contain"
             />
             <span className="flex flex-col">
@@ -300,8 +392,9 @@ export default function Site() {
               <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-2 bg-white/90 shadow-sm" />
               <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2 bg-white/90 shadow-sm" />
               <div
-                className="absolute top-0 inset-x-0 border-b-[10px] border-brown shadow-md"
-                style={{ height: `${drop}%`, background: textures.Zebra }}
+                ref={heroBlindRef}
+                className="absolute top-0 inset-x-0 border-b-[10px] border-brown shadow-md will-change-[height]"
+                style={{ height: "46%", background: textures.Zebra }}
               />
             </div>
             <div className="mt-4 flex items-center justify-between text-xs uppercase tracking-wider text-ink/70">
@@ -319,6 +412,8 @@ export default function Site() {
                 <img
                   src="/images/owner.jpg"
                   alt="Ambujkishor Mahendra Prasad Mandal — Proprietor, M S Enterprises"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full aspect-[3/4] object-cover object-top"
                 />
                 <div className="pt-3 pb-1 px-1">
@@ -413,18 +508,11 @@ export default function Site() {
                 <div className={isSpeciality ? "md:col-span-7" : ""}>
                   <div className="relative">
                     {videoCategories.has(category) ? (
-                      <div className="relative aspect-[4/3] overflow-hidden bg-sand/30">
-                        <video
-                          src={`/videos/${category.toLowerCase().replace(/\s+/g, "-")}-blinds.mp4`}
-                          poster={lead.image || `/images/${category.toLowerCase().replace(/\s+/g, "-")}-blinds.jpg`}
-                          preload="metadata"
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
+                      <LazyVideo
+                        src={`/videos/${category.toLowerCase().replace(/\s+/g, "-")}-blinds.mp4`}
+                        poster={lead.image || `/images/${category.toLowerCase().replace(/\s+/g, "-")}-blinds.jpg`}
+                        alt={`${category} Blinds`}
+                      />
                     ) : (
                       <Visual p={lead} className="aspect-[4/3]" />
                     )}
@@ -533,6 +621,8 @@ export default function Site() {
                     <img
                       src={img}
                       alt={`${name} — ${cat} blinds`}
+                      loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="relative z-10 w-full bg-gradient-to-t from-ink/70 to-transparent p-4">
@@ -881,6 +971,10 @@ export default function Site() {
             <img
               src="/images/logo.png"
               alt="M S Enterprises Logo"
+              width={502}
+              height={349}
+              loading="lazy"
+              decoding="async"
               className="h-9 w-auto object-contain bg-ivory rounded-md px-1.5 py-1"
             />
             <div>
