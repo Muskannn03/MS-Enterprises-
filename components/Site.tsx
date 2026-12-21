@@ -32,7 +32,13 @@ const galleryNames = [
   "Custom Printed Roller Blinds",
 ];
 const gallery = galleryNames
-  .map((name) => products.find((p) => p.name === name))
+  .map((name) => {
+    const item = products.find((p) => p.name === name);
+    if (!item) return undefined;
+    return name === "Clear PVC Monsoon Blinds"
+      ? { ...item, image: "/images/monsoon-blinds-clear.jpg" }
+      : item;
+  })
   .filter((p): p is Product => Boolean(p));
 const waRaw = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || process.env.NEXT_PUBLIC_WHATSAPP || "919920142480").replace(/\D/g, "");
 const wa = waRaw.length >= 7 && waRaw.length <= 15 ? waRaw : "";
