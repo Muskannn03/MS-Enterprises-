@@ -36,9 +36,13 @@ const gallery = galleryNames
   .map((name) => {
     const item = products.find((p) => p.name === name);
     if (!item) return undefined;
-    return name === "Clear PVC Monsoon Blinds"
-      ? { ...item, image: "/images/monsoon-blinds-clear.jpg" }
-      : item;
+    if (name === "Clear PVC Monsoon Blinds") {
+      return { ...item, image: "/images/monsoon-blinds-clear.jpg" };
+    }
+    if (name === "Heavy-Duty Monsoon Balcony Blinds") {
+      return { ...item, image: "/images/monsoon-blinds-heavy.jpg" };
+    }
+    return item;
   })
   .filter((p): p is Product => Boolean(p));
 const waRaw = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || process.env.NEXT_PUBLIC_WHATSAPP || "919920142480").replace(/\D/g, "");
