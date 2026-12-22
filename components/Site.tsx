@@ -40,7 +40,7 @@ const gallery = galleryNames
       return { ...item, image: "/images/monsoon-blinds-clear.jpg" };
     }
     if (name === "Heavy-Duty Monsoon Balcony Blinds") {
-      return { ...item, image: "/images/monsoon-blinds-heavy.jpg" };
+      return { ...item, image: "/images/monsoon-blinds-heavy-v2.jpg" };
     }
     return item;
   })
