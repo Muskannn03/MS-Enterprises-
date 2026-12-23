@@ -13,6 +13,7 @@ import {
   MapPin,
   Menu,
   MessageCircle,
+  Navigation,
   ShieldCheck,
   Star,
   X,
@@ -199,7 +200,43 @@ export default function Site() {
   const [fbStars, setFbStars] = useState(5);
   const [fbSent, setFbSent] = useState(false);
   const [fbError, setFbError] = useState("");
+  const [userOrigin, setUserOrigin] = useState<string>("");
+  const [locBusy, setLocBusy] = useState(false);
+  const [locMsg, setLocMsg] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
+
+  const storeLat = 19.1993333;
+  const storeLng = 72.8665278;
+  const storeMapsUrl =
+    "https://www.google.com/maps/place/19%C2%B011'57.6%22N+72%C2%B051'59.5%22E/@19.1993333,72.8665278,17z/data=!3m1!4b1!4m4!3m3!8m2!3d19.1993333!4d72.8665278";
+  const directionsUrl = userOrigin
+    ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(userOrigin)}&destination=${storeLat},${storeLng}&travelmode=driving`
+    : `https://www.google.com/maps/dir/?api=1&destination=${storeLat},${storeLng}&travelmode=driving`;
+  const mapEmbedUrl = userOrigin
+    ? `https://maps.google.com/maps?saddr=${encodeURIComponent(userOrigin)}&daddr=${storeLat},${storeLng}&output=embed`
+    : `https://maps.google.com/maps?q=${storeLat},${storeLng}&z=16&output=embed`;
+
+  const useMyLocation = () => {
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      setLocMsg("Location is not supported by your browser. Click Get Directions to open Google Maps.");
+      return;
+    }
+    setLocBusy(true);
+    setLocMsg("");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const coords = `${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+        setUserOrigin(coords);
+        setLocMsg("Showing directions from your current location.");
+        setLocBusy(false);
+      },
+      () => {
+        setLocMsg("Location permission was denied. Click Get Directions to enter your start point in Google Maps.");
+        setLocBusy(false);
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    );
+  };
 
   useEffect(() => {
     const d = dialog.current;
@@ -976,6 +1013,64 @@ export default function Site() {
               )}
             </div>
           </form>
+
+          <div className="md:col-span-12 bg-white border border-taupe/30 p-4 sm:p-6 shadow-sm mt-2">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+              <div>
+                <span className="text-xs uppercase tracking-[0.2em] text-brown font-medium">
+                  Visit Our Location
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl text-ink mt-1">
+                  Find us in Kandivali East
+                </h3>
+                <p className="text-xs text-ink/65 mt-1">
+                  19°11&apos;57.6&quot;N 72°51&apos;59.5&quot;E • Akurli Road, Kandivali East, Mumbai
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={useMyLocation}
+                  disabled={locBusy}
+                  className="btn-outline !py-2.5 !px-4 text-xs"
+                >
+                  <MapPin size={15} /> {locBusy ? "Locating…" : "Use My Location"}
+                </button>
+                <a
+                  href={directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn !py-2.5 !px-4 text-xs"
+                >
+                  <Navigation size={15} /> Get Directions
+                </a>
+                <a
+                  href={storeMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium text-brown hover:underline underline-offset-4 px-2"
+                >
+                  Open in Maps
+                </a>
+              </div>
+            </div>
+            {locMsg && (
+              <p role="status" className="text-xs text-brown font-medium mb-3">
+                {locMsg}
+              </p>
+            )}
+            <div className="w-full h-72 sm:h-96 overflow-hidden border border-taupe/25 bg-sand/30">
+              <iframe
+                key={mapEmbedUrl}
+                title="M S Enterprises Location Map — Kandivali East, Mumbai"
+                src={mapEmbedUrl}
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </div>
         </section>
       </main>
 

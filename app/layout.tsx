@@ -99,6 +99,12 @@ const localBusinessSchema = {
     addressCountry: "IN",
   },
   areaServed: "Mumbai",
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 19.1993333,
+    longitude: 72.8665278,
+  },
+  hasMap: "https://www.google.com/maps/place/19%C2%B011'57.6%22N+72%C2%B051'59.5%22E/@19.1993333,72.8665278,17z/data=!3m1!4b1!4m4!3m3!8m2!3d19.1993333!4d72.8665278",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
