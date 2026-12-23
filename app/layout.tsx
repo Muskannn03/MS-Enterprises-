@@ -20,6 +20,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase,
+  applicationName: "M S Enterprises",
   title,
   description,
   alternates: { canonical: "/" },
@@ -48,13 +49,15 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico?v=3", sizes: "any" },
-      { url: "/images/favicon-48.png?v=3", type: "image/png", sizes: "48x48" },
-      { url: "/images/favicon-192.png?v=3", type: "image/png", sizes: "192x192" },
-      { url: "/images/favicon-512.png?v=3", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico?v=3", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
+      { url: "/images/favicon-16.png", type: "image/png", sizes: "16x16" },
+      { url: "/images/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/images/favicon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/images/favicon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/images/favicon-512.png", type: "image/png", sizes: "512x512" },
     ],
     shortcut: ["/favicon.ico?v=3"],
-    apple: [{ url: "/images/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/images/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
     title,
@@ -80,13 +83,25 @@ export const metadata: Metadata = {
   },
 };
 
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "M S Enterprises",
+  url: metadataBase.origin,
+};
+
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "M S Enterprises",
   description,
   url: metadataBase.origin,
-  logo: `${metadataBase.origin}/images/favicon-512.png`,
+  logo: {
+    "@type": "ImageObject",
+    url: `${metadataBase.origin}/images/favicon-512.png`,
+    width: 512,
+    height: 512,
+  },
   image: `${metadataBase.origin}/images/monsoon-blinds.jpg`,
   telephone: "+919920142480",
   email: "msenterprises85@gmail.com",
@@ -125,7 +140,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessSchema).replace(/</g, "\\u003c"),
+            __html: JSON.stringify([websiteSchema, localBusinessSchema]).replace(/</g, "\\u003c"),
           }}
         />
       </head>
