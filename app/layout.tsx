@@ -46,7 +46,16 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  icons: { icon: "/images/logo.png", apple: "/images/logo.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/images/favicon-48.png?v=2", type: "image/png", sizes: "48x48" },
+      { url: "/images/favicon-192.png?v=2", type: "image/png", sizes: "192x192" },
+      { url: "/images/favicon-512.png?v=2", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: ["/favicon.ico?v=2"],
+    apple: [{ url: "/images/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     title,
     description,
@@ -77,7 +86,7 @@ const localBusinessSchema = {
   name: "M S Enterprises",
   description,
   url: metadataBase.origin,
-  logo: `${metadataBase.origin}/images/logo.png`,
+  logo: `${metadataBase.origin}/images/favicon-512.png`,
   image: `${metadataBase.origin}/images/monsoon-blinds.jpg`,
   telephone: "+919920142480",
   email: "msenterprises85@gmail.com",
