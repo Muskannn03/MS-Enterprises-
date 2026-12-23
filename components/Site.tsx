@@ -94,12 +94,27 @@ function Stat({ n, suffix = "", label }: { n: number; suffix?: string; label: st
   );
 }
 
-function LazyVideo({ src, poster, alt, className = "aspect-[4/3]" }: { src: string; poster: string; alt: string; className?: string }) {
+function LazyVideo({
+  src,
+  poster,
+  alt,
+  className = "aspect-[4/3]",
+  eager = false,
+}: {
+  src: string;
+  poster?: string;
+  alt: string;
+  className?: string;
+  eager?: boolean;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [activated, setActivated] = useState(false);
+  const [activated, setActivated] = useState(eager);
 
   useEffect(() => {
+    if (eager) {
+      videoRef.current?.play().catch(() => undefined);
+    }
     const el = wrapRef.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {
@@ -121,7 +136,7 @@ function LazyVideo({ src, poster, alt, className = "aspect-[4/3]" }: { src: stri
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [eager]);
 
   return (
     <div ref={wrapRef} className={`relative ${className} overflow-hidden bg-sand/30`}>
@@ -129,8 +144,8 @@ function LazyVideo({ src, poster, alt, className = "aspect-[4/3]" }: { src: stri
         <video
           ref={videoRef}
           src={src}
-          poster={poster}
-          preload="metadata"
+          {...(poster ? { poster } : {})}
+          preload={eager ? "auto" : "metadata"}
           autoPlay
           loop
           muted
@@ -138,7 +153,7 @@ function LazyVideo({ src, poster, alt, className = "aspect-[4/3]" }: { src: stri
           aria-label={alt}
           className="w-full h-full object-cover"
         />
-      ) : (
+      ) : poster ? (
         <img
           src={poster}
           alt={alt}
@@ -146,7 +161,7 @@ function LazyVideo({ src, poster, alt, className = "aspect-[4/3]" }: { src: stri
           decoding="async"
           className="w-full h-full object-cover"
         />
-      )}
+      ) : null}
     </div>
   );
 }
@@ -552,8 +567,9 @@ export default function Site() {
                     {videoCategories.has(category) ? (
                       <LazyVideo
                         src={`/videos/${category.toLowerCase().replace(/\s+/g, "-")}-blinds.mp4`}
-                        poster={lead.image || `/images/${category.toLowerCase().replace(/\s+/g, "-")}-blinds.jpg`}
+                        poster={isSpeciality ? undefined : lead.image || `/images/${category.toLowerCase().replace(/\s+/g, "-")}-blinds.jpg`}
                         alt={`${category} Blinds`}
+                        eager={isSpeciality}
                       />
                     ) : (
                       <Visual p={lead} className="aspect-[4/3]" />
